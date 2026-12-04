@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { ThemeService } from './theme.service';
+import { INQUIRY_MAILTO } from './site-links';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -38,9 +39,7 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     const heroLink = compiled.querySelector('app-hero a') as HTMLAnchorElement;
-    expect(heroLink.getAttribute('href')).toBe(
-      'mailto:codening.life@gmail.com?subject=Codening%20project%20inquiry',
-    );
+    expect(heroLink.getAttribute('href')).toBe(INQUIRY_MAILTO);
   });
 
   it('carries the full logo in the hero, switching cut with the theme', () => {

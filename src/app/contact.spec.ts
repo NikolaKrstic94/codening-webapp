@@ -1,10 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Contact } from './contact';
 
-const WHATSAPP =
-  'https://wa.me/971585388694?text=Hi%20Codening%20%E2%80%94%20I%27d%20like%20to%20talk%20about%20a%20project';
-const EMAIL = 'mailto:codening.life@gmail.com?subject=Codening%20project%20inquiry';
-const LINKEDIN = 'https://www.linkedin.com/in/nikolakrstic94';
+import { INQUIRY_MAILTO, LINKEDIN_URL, WHATSAPP_URL } from './site-links';
 
 describe('Contact', () => {
   function anchorsByHref(): Record<string, HTMLAnchorElement> {
@@ -20,23 +17,23 @@ describe('Contact', () => {
   it('links to WhatsApp, email and LinkedIn with exact hrefs', () => {
     const anchors = anchorsByHref();
 
-    expect(anchors[WHATSAPP]).toBeTruthy();
-    expect(anchors[EMAIL]).toBeTruthy();
-    expect(anchors[LINKEDIN]).toBeTruthy();
+    expect(anchors[WHATSAPP_URL]).toBeTruthy();
+    expect(anchors[INQUIRY_MAILTO]).toBeTruthy();
+    expect(anchors[LINKEDIN_URL]).toBeTruthy();
   });
 
   it('makes WhatsApp the primary solid button', () => {
     const anchors = anchorsByHref();
 
-    expect(anchors[WHATSAPP].classList.contains('primary')).toBe(true);
-    expect(anchors[EMAIL].classList.contains('primary')).toBe(false);
-    expect(anchors[LINKEDIN].classList.contains('primary')).toBe(false);
+    expect(anchors[WHATSAPP_URL].classList.contains('primary')).toBe(true);
+    expect(anchors[INQUIRY_MAILTO].classList.contains('primary')).toBe(false);
+    expect(anchors[LINKEDIN_URL].classList.contains('primary')).toBe(false);
   });
 
   it('opens WhatsApp and LinkedIn in a new tab without leaking referrer', () => {
     const anchors = anchorsByHref();
 
-    for (const href of [WHATSAPP, LINKEDIN]) {
+    for (const href of [WHATSAPP_URL, LINKEDIN_URL]) {
       expect(anchors[href].getAttribute('target')).toBe('_blank');
       expect(anchors[href].getAttribute('rel')).toBe('noopener');
     }
