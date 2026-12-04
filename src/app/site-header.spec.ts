@@ -13,7 +13,7 @@ describe('SiteHeader', () => {
     fixture.detectChanges();
 
     const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
-    expect(img.getAttribute('src')).toContain('codening-co-dark-cut.png');
+    expect(img.getAttribute('src')).toContain('codening-co-light.png');
     expect(img.getAttribute('alt')).toBe('Codening');
     expect(img.getAttribute('width')).toBe('882');
     expect(img.getAttribute('height')).toBe('603');
@@ -25,7 +25,7 @@ describe('SiteHeader', () => {
     fixture.detectChanges();
 
     const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
-    expect(img.getAttribute('src')).toContain('codening-co-light-cut.png');
+    expect(img.getAttribute('src')).toContain('codening-co-dark.png');
   });
 
   it('links to the about and contact sections and offers a mail CTA', () => {

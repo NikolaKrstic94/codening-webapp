@@ -68,11 +68,14 @@ public static class LogoCut
 }
 '@ -ReferencedAssemblies System.Drawing
 
+# The output names follow the artwork, not the tile: the light-tile source
+# contains the dark (navy) artwork, so it is exported as *-dark.png and used
+# on light themes, and vice versa.
 $jobs = @(
-  @{ src = 'public/assets/codening-full-logo-light.png'; dst = 'public/assets/codening-full-logo-light-cut.png' },
-  @{ src = 'public/assets/codening-full-logo-dark.png';  dst = 'public/assets/codening-full-logo-dark-cut.png' },
-  @{ src = 'public/assets/codening-co-light.png';        dst = 'public/assets/codening-co-light-cut.png' },
-  @{ src = 'public/assets/codening-co-dark.png';         dst = 'public/assets/codening-co-dark-cut.png' }
+  @{ src = 'Assets/codening-full-logo-light.png'; dst = 'public/assets/codening-full-logo-dark.png' },
+  @{ src = 'Assets/codening-full-logo-dark.png';  dst = 'public/assets/codening-full-logo-light.png' },
+  @{ src = 'Assets/codening-co-light.png';        dst = 'public/assets/codening-co-dark.png' },
+  @{ src = 'Assets/codening-co-dark.png';         dst = 'public/assets/codening-co-light.png' }
 )
 foreach ($j in $jobs) {
   $size = [LogoCut]::Process((Resolve-Path $j.src).Path, $j.dst, 30, 110)
