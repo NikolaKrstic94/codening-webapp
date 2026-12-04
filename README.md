@@ -61,3 +61,12 @@ ten skins. When the winner is chosen, change three things:
 Then run `npm test -- --watch=false` and `node scripts/check-contrast.mjs`;
 the theme guard tests fail loudly if any of the three lists drift apart.
 Everything else keeps working untouched.
+
+## Guards and formatting
+
+- `npm run format:check` — prettier over `src/**` (line endings pinned to LF);
+  `npm run format` fixes what it flags.
+- `npm run check:contrast` — WCAG AA check over every theme's rendered pairs.
+- `@angular/router` stays in `package.json` even though the app never imports
+  it: `@angular/ssr` declares it in its `peerDependencies`, and removing it
+  breaks the install. The site itself is router-free on purpose.

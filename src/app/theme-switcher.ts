@@ -4,7 +4,8 @@ import { ThemeService } from './theme.service';
 @Component({
   selector: 'app-theme-switcher',
   templateUrl: './theme-switcher.html',
-  styleUrl: './theme-switcher.scss',})
+  styleUrl: './theme-switcher.scss',
+})
 export class ThemeSwitcher {
   protected readonly themeService = inject(ThemeService);
 }
