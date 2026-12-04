@@ -120,6 +120,7 @@ describe('ThemeService', () => {
       'brand-navy',
       'midnight-cyan',
       'terminal-green',
+      'slate-mono',
       'deep-teal',
       'high-contrast',
     ]);

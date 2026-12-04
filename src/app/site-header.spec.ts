@@ -13,10 +13,10 @@ describe('SiteHeader', () => {
     fixture.detectChanges();
 
     const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
-    expect(img.getAttribute('src')).toContain('codening-full-logo-light.png');
+    expect(img.getAttribute('src')).toContain('codening-co-light.png');
     expect(img.getAttribute('alt')).toBe('Codening');
-    expect(img.getAttribute('width')).toBe('120');
-    expect(img.getAttribute('height')).toBe('120');
+    expect(img.getAttribute('width')).toBe('1254');
+    expect(img.getAttribute('height')).toBe('1254');
   });
 
   it('shows the dark logo cut after switching to a light theme', () => {
@@ -25,7 +25,7 @@ describe('SiteHeader', () => {
     fixture.detectChanges();
 
     const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
-    expect(img.getAttribute('src')).toContain('codening-full-logo-dark.png');
+    expect(img.getAttribute('src')).toContain('codening-co-dark.png');
   });
 
   it('links to the about and contact sections and offers a mail CTA', () => {

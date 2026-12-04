@@ -1,4 +1,23 @@
 <section class="inner">
+  @if (themeService.isDark()) {
+    <img
+      class="logo"
+      ngSrc="assets/codening-full-logo-light.png"
+      width="1254"
+      height="1254"
+      alt="Codening"
+      priority
+    />
+  } @else {
+    <img
+      class="logo"
+      ngSrc="assets/codening-full-logo-dark.png"
+      width="1254"
+      height="1254"
+      alt="Codening"
+      priority
+    />
+  }
   <h1>Web applications, built by one studio.</h1>
   <p class="lead">
     Codening is a one-person web application studio. Design, architecture, code, deployment, upkeep

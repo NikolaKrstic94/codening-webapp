@@ -21,7 +21,7 @@ export const THEMES: readonly Theme[] = [
   { id: 'brand-paper', label: 'Brand Paper', dark: false },
   { id: 'midnight-cyan', label: 'Midnight Cyan', dark: true },
   { id: 'terminal-green', label: 'Terminal Green', dark: true },
-  { id: 'slate-mono', label: 'Slate Mono', dark: false },
+  { id: 'slate-mono', label: 'Slate Mono', dark: true },
   { id: 'warm-sand', label: 'Warm Sand', dark: false },
   { id: 'deep-teal', label: 'Deep Teal', dark: true },
   { id: 'high-contrast', label: 'High Contrast', dark: true },

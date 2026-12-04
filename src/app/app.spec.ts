@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { ThemeService } from './theme.service';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -38,5 +39,20 @@ describe('App', () => {
     expect(heroLink.getAttribute('href')).toBe(
       'mailto:codening.life@gmail.com?subject=Codening%20project%20inquiry',
     );
+  });
+
+  it('carries the full logo in the hero, switching cut with the theme', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const img: HTMLImageElement = compiled.querySelector('app-hero img')!;
+    expect(img.getAttribute('ngSrc')).toContain('codening-full-logo-light.png');
+    expect(img.getAttribute('alt')).toBe('Codening');
+
+    TestBed.inject(ThemeService).setTheme('brand-paper');
+    fixture.detectChanges();
+    const switched: HTMLImageElement = compiled.querySelector('app-hero img')!;
+    expect(switched.getAttribute('ngSrc')).toContain('codening-full-logo-dark.png');
   });
 });
