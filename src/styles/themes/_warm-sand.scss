@@ -1,13 +1,12 @@
-// Warm Sand — warm off-white paper with a burnt-orange accent.
-// Contrast pairs (WCAG AA >= 4.5:1): --text #3A2E1F on --bg #F4EEE2 (~11.4:1),
-// --on-accent #FFFFFF on --accent #A04A08 (~6.0:1).
+// Warm Sand — warm off-white paper with a deep-teal accent from the brand family.
+// Contrast pairs (WCAG AA >= 4.5:1): see `npm run check:contrast` for live ratios.
 [data-theme='warm-sand'] {
   color-scheme: light;
   --bg: #f4eee2;
   --surface: #fbf7ee;
   --text: #3a2e1f;
   --text-muted: #6e5a3c;
-  --accent: #a04a08;
+  --accent: #0e6a8c;
   --on-accent: #ffffff;
   --border: #e0d5bf;
   --radius: 0.9rem;
