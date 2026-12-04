@@ -5,8 +5,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+    }).compileComponents();
   });
 
   it('should create the app', () => {
@@ -15,10 +14,18 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('renders the composed landing page in order', () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
+    fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, codening');
+
+    expect(compiled.querySelector('h1')?.textContent).toContain(
+      'Web applications, built by one studio.',
+    );
+    const regions = ['app-site-header', 'app-hero', 'app-about', 'app-contact', 'app-site-footer'];
+    const found = regions.filter((selector) => compiled.querySelector(selector)).join(',');
+    expect(found).toBe(regions.join(','));
+    expect(compiled.querySelector('app-about section')?.getAttribute('id')).toBe('about');
+    expect(compiled.querySelector('app-contact section')?.getAttribute('id')).toBe('contact');
   });
 });

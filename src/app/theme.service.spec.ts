@@ -1,3 +1,4 @@
+import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ThemeService } from './theme.service';
 import { DEFAULT_THEME, THEMES, THEME_STORAGE_KEY, ThemeId } from './themes';
@@ -47,6 +48,18 @@ describe('ThemeService', () => {
     expect(service.isDark()).toBe(false);
     expect(document.documentElement.dataset['theme']).toBe('soft-mint');
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('soft-mint');
+  });
+
+  it('does not touch document or storage when rendering on the server platform', () => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: PLATFORM_ID, useValue: 'Server' }],
+    });
+    document.documentElement.dataset['theme'] = 'sentinel-untouched';
+
+    const service = TestBed.inject(ThemeService);
+
+    expect(service.theme()).toBe(DEFAULT_THEME);
+    expect(document.documentElement.dataset['theme']).toBe('sentinel-untouched');
   });
 
   it('survives localStorage access throwing', () => {

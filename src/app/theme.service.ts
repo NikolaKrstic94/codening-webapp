@@ -1,4 +1,5 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { DEFAULT_THEME, THEMES, THEME_STORAGE_KEY, ThemeId } from './themes';
 
 @Injectable({ providedIn: 'root' })
@@ -11,9 +12,13 @@ export class ThemeService {
     () => THEMES.find((theme) => theme.id === this.theme())?.dark ?? false,
   );
 
+  private readonly platformId = inject(PLATFORM_ID);
+
   constructor() {
-    this.theme.set(this.readStoredTheme());
-    this.applyToDocument();
+    if (isPlatformBrowser(this.platformId)) {
+      this.theme.set(this.readStoredTheme());
+      this.applyToDocument();
+    }
   }
 
   setTheme(id: ThemeId): void {
