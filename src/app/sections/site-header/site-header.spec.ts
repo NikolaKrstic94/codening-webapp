@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { readFileSync } from 'node:fs';
 import { SiteHeader } from './site-header';
 import { ThemeService } from '../../theme/theme.service';
 import { INQUIRY_MAILTO } from '../../shared/site-links';
@@ -81,5 +82,17 @@ describe('SiteHeader', () => {
     const toggle = fixture.nativeElement.querySelector('button.theme-toggle');
     expect(toggle.getAttribute('aria-label')).toBe('Switch to dark theme');
     expect(toggle.querySelector('circle')).toBeNull();
+  });
+
+  it('keeps the theme toggle on the first header line at narrow widths', () => {
+    // Below 40rem the header row cannot hold the anchor links, the CTA and
+    // the toggle, so the links drop out and the toggle stays on line one.
+    const scss = readFileSync('src/app/sections/site-header/site-header.scss', 'utf8');
+    expect(scss).toMatch(/@media \(max-width: 40rem\)[\s\S]*?nav > a \{\s*display: none;\s*\}/);
+    // Below 360px even brand + CTA + toggle cannot share the row, so the CTA
+    // drops out too and the header stays one line down to the smallest phones.
+    expect(scss).toMatch(
+      /@media \(max-width: 359px\)[\s\S]*?nav app-cta-link \{\s*display: none;\s*\}/,
+    );
   });
 });

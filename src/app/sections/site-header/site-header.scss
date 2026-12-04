@@ -65,3 +65,23 @@ nav a {
 nav a:hover {
   color: var(--accent);
 }
+
+@media (max-width: 40rem) {
+  // The row cannot hold the anchor links, the CTA and the toggle at phone
+  // widths, so the links drop out and the CTA plus toggle stay on line one.
+  nav {
+    gap: 1rem;
+  }
+
+  nav > a {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  // Below the smallest common phone width even brand + CTA + toggle cannot
+  // share the row, so the CTA drops out and the header stays one line.
+  nav app-cta-link {
+    display: none;
+  }
+}
