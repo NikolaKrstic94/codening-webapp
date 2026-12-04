@@ -1,0 +1,48 @@
+.widget {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  z-index: 10;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+summary {
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  user-select: none;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem;
+}
+
+.theme-switcher__option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.375rem 0.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-switcher__option:hover {
+  border-color: var(--border);
+}
+
+.theme-switcher__option[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
