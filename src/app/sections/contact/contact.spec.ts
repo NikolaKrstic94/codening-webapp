@@ -85,4 +85,12 @@ describe('Contact', () => {
     expect(section).toBeTruthy();
     expect(section.querySelector('h2')?.textContent?.trim()).toBe('Contact');
   });
+
+  it('renders the mono kicker above the heading', () => {
+    const fixture = TestBed.createComponent(Contact);
+    fixture.detectChanges();
+
+    const kicker = fixture.nativeElement.querySelector('.kicker');
+    expect(kicker?.textContent?.trim()).toBe('02 / Contact');
+  });
 });

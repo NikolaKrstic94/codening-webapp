@@ -30,6 +30,15 @@ h2 {
   letter-spacing: -0.015em;
 }
 
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.75rem;
+}
+
 // The page container: every section wraps its content in .inner.
 .inner {
   max-width: var(--content-max);
