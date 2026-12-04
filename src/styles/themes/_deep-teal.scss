@@ -1,0 +1,16 @@
+// Deep Teal — dark teal surface with the brand mint accent.
+// Contrast pairs (WCAG AA >= 4.5:1): --text #DFF2F0 on --bg #04262B (~13.7:1),
+// --on-accent #04262B on --accent #52D185 (~8.2:1).
+[data-theme='deep-teal'] {
+  --bg: #04262b;
+  --surface: #0a343a;
+  --text: #dff2f0;
+  --text-muted: #9bc4c0;
+  --accent: #52d185;
+  --on-accent: #04262b;
+  --border: #17505a;
+  --radius: 0.75rem;
+  --content-max: 72rem;
+  --font-display: system-ui, 'Segoe UI', sans-serif;
+  --font-body: system-ui, 'Segoe UI', sans-serif;
+}

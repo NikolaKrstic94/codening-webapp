@@ -1,0 +1,16 @@
+// Slate Mono — light slate greys with a steel-blue accent, monospace body.
+// Contrast pairs (WCAG AA >= 4.5:1): --text #1E2833 on --bg #E8ECF1 (~12.6:1),
+// --on-accent #FFFFFF on --accent #2C5F8A (~6.7:1).
+[data-theme='slate-mono'] {
+  --bg: #e8ecf1;
+  --surface: #f7f9fb;
+  --text: #1e2833;
+  --text-muted: #55636f;
+  --accent: #2c5f8a;
+  --on-accent: #ffffff;
+  --border: #ccd6e0;
+  --radius: 0.25rem;
+  --content-max: 72rem;
+  --font-display: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-body: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}

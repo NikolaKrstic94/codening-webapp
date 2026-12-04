@@ -1,1 +1,37 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'styles/themes/brand-navy';
+@use 'styles/themes/brand-paper';
+@use 'styles/themes/midnight-cyan';
+@use 'styles/themes/terminal-green';
+@use 'styles/themes/slate-mono';
+@use 'styles/themes/warm-sand';
+@use 'styles/themes/deep-teal';
+@use 'styles/themes/high-contrast';
+@use 'styles/themes/soft-mint';
+@use 'styles/themes/cyan-green';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+a {
+  color: var(--accent);
+}
