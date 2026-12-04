@@ -32,6 +32,17 @@ h3 {
   font-family: var(--font-display);
 }
 
+h2 {
+  font-size: 2rem;
+}
+
+// The page container: every section wraps its content in .inner.
+.inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
 a {
   color: var(--accent);
 }

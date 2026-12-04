@@ -1,11 +1,10 @@
-header {
+:host {
+  display: block;
   border-bottom: 1px solid var(--border);
 }
 
 .inner {
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
+  padding-block: 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;

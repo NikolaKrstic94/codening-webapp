@@ -9,6 +9,6 @@ import { ThemeSwitcher } from './theme-switcher';
 @Component({
   imports: [SiteHeader, Hero, About, Contact, SiteFooter, ThemeSwitcher],
   selector: 'app-root',
-  styleUrl: './app.scss',
-  templateUrl: './app.html',})
+  templateUrl: './app.html',
+})
 export class App {}
