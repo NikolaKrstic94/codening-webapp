@@ -1,8 +1,8 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { PLATFORM_ID, Service, computed, inject, signal } from '@angular/core';
 import { DEFAULT_THEME, THEMES, THEME_STORAGE_KEY, ThemeId } from './themes';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ThemeService {
   readonly themes = THEMES;
 

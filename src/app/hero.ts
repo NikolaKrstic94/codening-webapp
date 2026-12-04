@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { ThemeService } from './theme.service';
 
@@ -6,9 +6,7 @@ import { ThemeService } from './theme.service';
   selector: 'app-hero',
   imports: [NgOptimizedImage],
   templateUrl: './hero.html',
-  styleUrl: './hero.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-})
+  styleUrl: './hero.scss',})
 export class Hero {
   protected readonly themeService = inject(ThemeService);
 }

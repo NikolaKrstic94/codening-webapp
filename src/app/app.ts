@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { About } from './about';
 import { Contact } from './contact';
 import { Hero } from './hero';
@@ -10,7 +10,5 @@ import { ThemeSwitcher } from './theme-switcher';
   imports: [SiteHeader, Hero, About, Contact, SiteFooter, ThemeSwitcher],
   selector: 'app-root',
   styleUrl: './app.scss',
-  templateUrl: './app.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-})
+  templateUrl: './app.html',})
 export class App {}
