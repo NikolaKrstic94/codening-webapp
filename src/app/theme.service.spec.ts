@@ -139,4 +139,18 @@ describe('ThemeService', () => {
     expect(body).toContain('documentElement');
     expect(html.indexOf('<script>')).toBeLessThan(html.indexOf('</head>'));
   });
+
+  it('every theme in the manifest has a stylesheet block in styles.scss', () => {
+    const styles = readFileSync('src/styles.scss', 'utf8');
+
+    for (const theme of THEMES) {
+      expect(styles, `styles.scss must @use the ${theme.id} partial`).toContain(
+        `@use 'styles/themes/${theme.id}'`,
+      );
+      const partial = readFileSync(`src/styles/themes/_${theme.id}.scss`, 'utf8');
+      expect(partial, `${theme.id} partial needs a [data-theme] block`).toContain(
+        `[data-theme='${theme.id}']`,
+      );
+    }
+  });
 });

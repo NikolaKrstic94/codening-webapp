@@ -17,7 +17,10 @@ npx serve dist/codening/browser   # serve the finished static site locally
 The build prerenders the full page into `dist/codening/browser/index.html`,
 so the text and links are there before any JavaScript runs. The output uses
 relative paths (`baseHref: "./"`), so you can upload the `browser` folder to
-any static host, or open `index.html` straight from disk.
+any static host. One caveat: opening `index.html` straight from disk renders
+the prerendered page but the browser blocks module scripts on `file://`, so
+interactivity (the theme switcher) needs a local server — use the `npx serve`
+line above, or any static host.
 
 ## Themes
 
