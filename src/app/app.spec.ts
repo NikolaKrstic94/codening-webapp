@@ -49,12 +49,12 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     const img: HTMLImageElement = compiled.querySelector('app-hero img')!;
-    expect(img.getAttribute('ngSrc')).toContain('codening-full-logo-light.png');
+    expect(img.getAttribute('ngSrc')).toContain('codening-full-logo-dark-cut.png');
     expect(img.getAttribute('alt')).toBe('Codening');
 
     TestBed.inject(ThemeService).setTheme('brand-paper');
     fixture.detectChanges();
     const switched: HTMLImageElement = compiled.querySelector('app-hero img')!;
-    expect(switched.getAttribute('ngSrc')).toContain('codening-full-logo-dark.png');
+    expect(switched.getAttribute('ngSrc')).toContain('codening-full-logo-light-cut.png');
   });
 });

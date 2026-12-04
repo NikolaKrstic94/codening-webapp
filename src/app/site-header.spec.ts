@@ -8,24 +8,24 @@ describe('SiteHeader', () => {
     TestBed.resetTestingModule();
   });
 
-  it('shows the light logo cut while the default dark theme is active', () => {
+  it('shows the dark-cut logo art while a dark theme is active', () => {
     const fixture = TestBed.createComponent(SiteHeader);
     fixture.detectChanges();
 
     const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
-    expect(img.getAttribute('src')).toContain('codening-co-light.png');
+    expect(img.getAttribute('src')).toContain('codening-co-dark-cut.png');
     expect(img.getAttribute('alt')).toBe('Codening');
-    expect(img.getAttribute('width')).toBe('1254');
-    expect(img.getAttribute('height')).toBe('1254');
+    expect(img.getAttribute('width')).toBe('882');
+    expect(img.getAttribute('height')).toBe('603');
   });
 
-  it('shows the dark logo cut after switching to a light theme', () => {
+  it('shows the light-cut logo art after switching to a light theme', () => {
     const fixture = TestBed.createComponent(SiteHeader);
     TestBed.inject(ThemeService).setTheme('brand-paper');
     fixture.detectChanges();
 
     const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
-    expect(img.getAttribute('src')).toContain('codening-co-dark.png');
+    expect(img.getAttribute('src')).toContain('codening-co-light-cut.png');
   });
 
   it('links to the about and contact sections and offers a mail CTA', () => {
