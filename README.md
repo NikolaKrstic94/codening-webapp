@@ -64,6 +64,10 @@ Everything else keeps working untouched.
 
 ## Guards and formatting
 
+- `Assets/` at the repo root holds the original logo artwork (opaque tiles).
+  `scripts/cut-logo-background.ps1` cuts the background out of those sources
+  and writes the transparent, trimmed files the site uses into
+  `public/assets/`. Nothing in the app reads `Assets/` directly.
 - `npm run format:check` — prettier over `src/**` (line endings pinned to LF);
   `npm run format` fixes what it flags.
 - `npm run check:contrast` — WCAG AA check over every theme's rendered pairs.

@@ -2,7 +2,9 @@
 // Run from the repo root: node scripts/check-contrast.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 
-const files = readdirSync('src/styles/themes');
+const files = readdirSync('src/styles/themes').filter(
+  (f) => f.startsWith('_') && f.endsWith('.scss'),
+);
 const parse = (hex) => {
   const h = hex.replace('#', '');
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);

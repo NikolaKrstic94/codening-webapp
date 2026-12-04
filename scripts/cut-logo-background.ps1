@@ -1,7 +1,8 @@
 # Cuts the flat background out of the logo PNGs and trims to the artwork.
 # Run from the repo root: powershell -File scripts/cut-logo-background.ps1
-# Writes public/assets/codening-*-cut.png (transparent, trimmed) and prints
-# the trimmed dimensions so the html width/height attrs can be updated.
+# Reads the tile sources from Assets/ and writes the transparent, trimmed
+# cuts into public/assets named by artwork (see the jobs at the bottom),
+# printing the trimmed dimensions for the html width/height attrs.
 
 Add-Type -TypeDefinition @'
 using System;
