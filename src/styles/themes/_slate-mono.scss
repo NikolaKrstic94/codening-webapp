@@ -5,6 +5,7 @@
 // Contrast pairs (WCAG AA >= 4.5:1): --text #e0e5ea on --bg #101f30 (~13.1:1),
 // --text-muted #a1a9b2 on --bg (~7.0:1), --on-accent #101f30 on --accent #26bce5 (~7.5:1).
 [data-theme='slate-mono'] {
+  color-scheme: dark;
   --bg: #101f30;
   --surface: #203247;
   --text: #e0e5ea;

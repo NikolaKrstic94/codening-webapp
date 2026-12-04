@@ -2,6 +2,7 @@
 // Contrast pairs (WCAG AA >= 4.5:1): --text #FFFFFF on --bg #000000 (21:1),
 // --on-accent #000000 on --accent #FFD400 (~14.7:1).
 [data-theme='high-contrast'] {
+  color-scheme: dark;
   --bg: #000000;
   --surface: #111111;
   --text: #ffffff;

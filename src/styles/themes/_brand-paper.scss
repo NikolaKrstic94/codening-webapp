@@ -2,6 +2,7 @@
 // Contrast pairs (WCAG AA >= 4.5:1): --text #131C2B on --bg #EFF3F6 (~15.3:1),
 // --on-accent #FFFFFF on --accent #0E6A8C (~6.1:1).
 [data-theme='brand-paper'] {
+  color-scheme: light;
   --bg: #eff3f6;
   --surface: #ffffff;
   --text: #131c2b;

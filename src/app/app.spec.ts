@@ -26,6 +26,8 @@ describe('App', () => {
     const regions = ['app-site-header', 'app-hero', 'app-about', 'app-contact', 'app-site-footer'];
     const found = regions.filter((selector) => compiled.querySelector(selector)).join(',');
     expect(found).toBe(regions.join(','));
+    expect(compiled.querySelector('a.skip-link')?.getAttribute('href')).toBe('#main');
+    expect(compiled.querySelector('main')?.getAttribute('id')).toBe('main');
     expect(compiled.querySelector('app-about section')?.getAttribute('id')).toBe('about');
     expect(compiled.querySelector('app-contact section')?.getAttribute('id')).toBe('contact');
   });
