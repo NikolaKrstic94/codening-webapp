@@ -41,6 +41,18 @@ describe('SiteHeader', () => {
     expect(hrefs).toContain(INQUIRY_MAILTO);
   });
 
+  it('lets a click on the CTA reach the browser instead of being intercepted', () => {
+    const fixture = TestBed.createComponent(SiteHeader);
+    fixture.detectChanges();
+
+    const anchor = fixture.nativeElement.querySelector('app-cta-link a') as HTMLAnchorElement;
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    anchor.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(anchor.getAttribute('href')).toBe(INQUIRY_MAILTO);
+  });
+
   it('offers a sun icon on dark themes that switches to the light theme', () => {
     const fixture = TestBed.createComponent(SiteHeader);
     fixture.detectChanges();

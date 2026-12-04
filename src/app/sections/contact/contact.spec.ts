@@ -51,6 +51,32 @@ describe('Contact', () => {
     );
   });
 
+  it('shows the WhatsApp number and the email address as visible text', () => {
+    const fixture = TestBed.createComponent(Contact);
+    fixture.detectChanges();
+
+    const handles = [...fixture.nativeElement.querySelectorAll('.handle')]
+      .map((p) => p.textContent?.trim() ?? '')
+      .join(' ');
+    expect(handles).toContain('+971 58 538 8694');
+    expect(handles).toContain('codening.life@gmail.com');
+  });
+
+  it('lets a click on every channel reach the browser instead of being intercepted', () => {
+    const fixture = TestBed.createComponent(Contact);
+    fixture.detectChanges();
+
+    const anchors = [...fixture.nativeElement.querySelectorAll('app-cta-link a')];
+    expect(anchors.length).toBe(3);
+    for (const anchor of anchors) {
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+      anchor.dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(false);
+    }
+    const email = anchors.find((a) => a.textContent?.trim() === 'Email') as HTMLAnchorElement;
+    expect(email.getAttribute('href')).toBe(INQUIRY_MAILTO);
+  });
+
   it('puts the section under id="contact" with a Contact heading', () => {
     const fixture = TestBed.createComponent(Contact);
     fixture.detectChanges();
