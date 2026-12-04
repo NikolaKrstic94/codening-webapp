@@ -129,6 +129,14 @@ describe('ThemeService', () => {
     expect(html).toContain(`<html lang="en" data-theme="${DEFAULT_THEME}">`);
   });
 
+  it('keeps the hero glow inside the viewport at every width', () => {
+    const hero = readFileSync('src/app/sections/hero/hero.scss', 'utf8');
+    // The glow is centered, so any width above 100vw overhangs the viewport
+    // and makes the whole page pan horizontally on phones and tablets.
+    expect(hero).toMatch(/width: min\([^)]*100vw[^)]*\)/);
+    expect(hero).not.toMatch(/120vw/);
+  });
+
   it('disables every transition for reduced-motion users', () => {
     const styles = readFileSync('src/styles.scss', 'utf8');
     const guard = styles.slice(styles.indexOf('@media (prefers-reduced-motion'));
