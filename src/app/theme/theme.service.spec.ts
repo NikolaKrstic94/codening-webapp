@@ -140,6 +140,7 @@ describe('ThemeService', () => {
       expect(partial, `${theme.id} partial needs a [data-theme] block`).toContain(
         `[data-theme='${theme.id}']`,
       );
+      expect(partial, `${theme.id} partial must define --font-mono`).toContain('--font-mono');
     }
   });
 });
