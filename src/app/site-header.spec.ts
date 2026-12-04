@@ -15,6 +15,8 @@ describe('SiteHeader', () => {
     const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
     expect(img.getAttribute('src')).toContain('codening-full-logo-light.png');
     expect(img.getAttribute('alt')).toBe('Codening');
+    expect(img.getAttribute('width')).toBe('120');
+    expect(img.getAttribute('height')).toBe('120');
   });
 
   it('shows the dark logo cut after switching to a light theme', () => {

@@ -43,4 +43,5 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
-# Playwright MCP scratch.playwright-mcp/
+# Playwright MCP scratch
+.playwright-mcp/
