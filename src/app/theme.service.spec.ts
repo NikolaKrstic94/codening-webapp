@@ -138,6 +138,7 @@ describe('ThemeService', () => {
     }
     expect(body).toContain('documentElement');
     expect(html.indexOf('<script>')).toBeLessThan(html.indexOf('</head>'));
+    expect(html).toContain(`<html lang="en" data-theme="${DEFAULT_THEME}">`);
   });
 
   it('every theme in the manifest has a stylesheet block in styles.scss', () => {
