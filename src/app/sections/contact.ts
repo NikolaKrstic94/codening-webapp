@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { INQUIRY_MAILTO, LINKEDIN_URL, WHATSAPP_URL } from './site-links';
-import { CtaLink } from './cta-link';
+import { INQUIRY_MAILTO, LINKEDIN_URL, WHATSAPP_URL } from '../shared/site-links';
+import { CtaLink } from '../shared/cta-link';
 
 @Component({
   selector: 'app-contact',
