@@ -1,6 +1,30 @@
+:host {
+  display: block;
+  position: relative;
+  isolation: isolate;
+}
+
 .inner {
-  padding-block: 5rem 4rem;
+  position: relative;
+  padding-block: 6rem 5rem;
   text-align: center;
+}
+
+.inner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(60rem, 120vw);
+  height: 28rem;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    transparent
+  );
+  pointer-events: none;
 }
 
 .logo {

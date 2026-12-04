@@ -4,7 +4,7 @@
 }
 
 .inner {
-  padding-block: 4rem;
+  padding-block: clamp(4rem, 8vw, 6.5rem);
 }
 
 h2 {
