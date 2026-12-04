@@ -35,6 +35,6 @@ describe('SiteHeader', () => {
     );
     expect(hrefs).toContain('#about');
     expect(hrefs).toContain('#contact');
-    expect(hrefs).toContain('mailto:codening.life@gmail.com');
+    expect(hrefs).toContain('mailto:codening.life@gmail.com?subject=Codening%20project%20inquiry');
   });
 });

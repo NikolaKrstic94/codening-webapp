@@ -28,4 +28,15 @@ describe('App', () => {
     expect(compiled.querySelector('app-about section')?.getAttribute('id')).toBe('about');
     expect(compiled.querySelector('app-contact section')?.getAttribute('id')).toBe('contact');
   });
+
+  it('sends the hero call to action to the inquiry address with the subject line', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const heroLink = compiled.querySelector('app-hero a') as HTMLAnchorElement;
+    expect(heroLink.getAttribute('href')).toBe(
+      'mailto:codening.life@gmail.com?subject=Codening%20project%20inquiry',
+    );
+  });
 });

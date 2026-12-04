@@ -1,0 +1,39 @@
+- generic [ref=f5e3]:
+  - banner [ref=f5e5]:
+    - link "Codening — back to top" [ref=f5e6] [cursor=pointer]:
+      - /url: "#top"
+      - img "Codening" [ref=f5e7]
+    - navigation "Page sections" [ref=f5e8]:
+      - link "About" [ref=f5e9] [cursor=pointer]:
+        - /url: "#about"
+      - link "Contact" [ref=f5e10] [cursor=pointer]:
+        - /url: "#contact"
+      - link "Get in touch" [ref=f5e11] [cursor=pointer]:
+        - /url: mailto:codening.life@gmail.com
+  - main [ref=f5e12]:
+    - generic [ref=f5e14]:
+      - heading "Web applications, built by one studio." [level=1] [ref=f5e15]
+      - paragraph [ref=f5e16]: Codening is a one-person web application studio. Design, architecture, code, deployment, upkeep — the same pair of hands end to end.
+      - paragraph [ref=f5e17]: No account managers. No handoffs. No telephone game.
+      - link "Get in touch" [ref=f5e18] [cursor=pointer]:
+        - /url: mailto:codening.life@gmail.com
+    - generic [ref=f5e20]:
+      - heading "About" [level=2] [ref=f5e21]
+      - paragraph [ref=f5e22]: "Codening is a one-person web application studio. One senior developer handles the whole journey — requirements, architecture, interface, deployment and long-term maintenance. Small enough that you always talk to the person writing your code; disciplined enough that it ships on modern engineering practice: TypeScript, Angular, tested and typed."
+    - generic [ref=f5e24]:
+      - heading "Contact" [level=2] [ref=f5e25]
+      - paragraph [ref=f5e26]: Tell me what you need built — a reply usually comes the same day.
+      - list [ref=f5e27]:
+        - listitem [ref=f5e28]:
+          - link "Email" [ref=f5e29] [cursor=pointer]:
+            - /url: mailto:codening.life@gmail.com?subject=Codening%20project%20inquiry
+        - listitem [ref=f5e30]:
+          - link "WhatsApp" [ref=f5e31] [cursor=pointer]:
+            - /url: https://wa.me/971585388694
+        - listitem [ref=f5e32]:
+          - link "LinkedIn" [ref=f5e33] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/nikolakrstic94
+  - contentinfo [ref=f5e35]:
+    - paragraph [ref=f5e36]: © 2026 Codening — web application development.
+  - group [ref=f5e37]:
+    - generic "Theme" [ref=f5e38] [cursor=pointer]
