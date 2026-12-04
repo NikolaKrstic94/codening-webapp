@@ -102,10 +102,29 @@ describe('SiteHeader', () => {
     expect(nav.getAttribute('data-open')).toBe('false');
   });
 
-  it('turns the nav into a dropdown panel below the narrow breakpoint', () => {
+  it('slides the nav in as a drawer over a scrim below the narrow breakpoint', () => {
     const scss = readFileSync('src/app/sections/site-header/site-header.scss', 'utf8');
-    expect(scss).toMatch(/@media \(max-width: 40rem\)[\s\S]*?nav \{[\s\S]*?position: absolute/);
-    expect(scss).toMatch(/nav\[data-open='true'\] \{\s*display: flex;\s*\}/);
+    expect(scss).toMatch(/@media \(max-width: 40rem\)[\s\S]*?nav \{[\s\S]*?position: fixed/);
+    expect(scss).toMatch(/transform: translateX\(100%\)/);
+    expect(scss).toMatch(/nav\[data-open='true'\][\s\S]*?transform: translateX\(0\)/);
+    expect(scss).toMatch(/\.nav-backdrop \{[\s\S]*?position: fixed/);
+    expect(scss).toMatch(/background: var\(--scrim\)/);
+  });
+
+  it('closes the drawer when the scrim is tapped', () => {
+    const fixture = TestBed.createComponent(SiteHeader);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const button = compiled.querySelector('app-menu-button button') as HTMLButtonElement;
+    button.click();
+    fixture.detectChanges();
+    (compiled.querySelector('.nav-backdrop') as HTMLElement).click();
+    fixture.detectChanges();
+
+    expect((compiled.querySelector('nav#site-nav') as HTMLElement).getAttribute('data-open')).toBe(
+      'false',
+    );
   });
 
   it('sits the hamburger at the right edge with the theme toggle to its left', () => {

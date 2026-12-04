@@ -15,4 +15,8 @@ export class SiteHeader {
   protected readonly themeService = inject(ThemeService);
   protected readonly inquiryHref = INQUIRY_MAILTO;
   protected readonly navOpen = signal(false);
+
+  closeNav() {
+    this.navOpen.set(false);
+  }
 }

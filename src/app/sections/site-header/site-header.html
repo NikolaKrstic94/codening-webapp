@@ -49,5 +49,6 @@
       </svg>
     }
   </button>
+  <div class="nav-backdrop" [class.open]="navOpen()" (click)="closeNav()"></div>
   <app-menu-button [(open)]="navOpen" />
 </header>

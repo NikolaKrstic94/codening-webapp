@@ -1,7 +1,12 @@
 :host {
   display: block;
   position: relative;
+  z-index: 60;
   border-bottom: 1px solid var(--border);
+}
+
+.nav-backdrop {
+  display: none;
 }
 
 .inner {
@@ -74,27 +79,62 @@ nav a:hover {
     margin-left: auto;
   }
 
-  // Below the breakpoint the nav becomes a dropdown panel under the header
-  // row, disclosed by the hamburger button; the CTA lives inside the panel.
-  nav {
-    position: absolute;
-    top: 100%;
-    right: 1.5rem;
+  // Below the breakpoint the nav becomes a slide-in drawer over a scrim:
+  // half the screen, the rest dimmed behind it. The global reduced-motion
+  // guard in styles.scss kills the slide for visitors who ask for it.
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
     z-index: 40;
-    display: none;
+    background: var(--scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .nav-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  // The header forms its own stacking context, so the scrim and drawer would
+  // paint over the static controls; lift the two controls above both.
+  .theme-toggle,
+  app-menu-button {
+    position: relative;
+    z-index: 60;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 1rem;
-    min-width: 12rem;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    width: max(50vw, 14rem);
     margin: 0;
-    padding: 1rem;
+    padding: 6rem 1.25rem 1.5rem;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border-left: 1px solid var(--border);
     box-shadow: var(--shadow);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition:
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
   }
 
   nav[data-open='true'] {
-    display: flex;
+    transform: translateX(0);
+    visibility: visible;
+    transition:
+      transform 0.25s ease,
+      visibility 0s;
   }
 }
