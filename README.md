@@ -1,2 +1,51 @@
-# codening-webapp
-Landing Page for Codening Web Application
+# Codening — landing page
+
+Static landing page for Codening, a one-person web application studio.
+Built with Angular 22. The finished build is plain HTML/CSS/JS files —
+no server or backend needed.
+
+## Commands
+
+```bash
+npm install          # install dependencies
+npm start            # dev server at http://localhost:4200 with live reload
+npm test             # run the test suite once
+npm run build        # production build into dist/codening/browser
+npx serve dist/codening/browser   # serve the finished static site locally
+```
+
+The build prerenders the full page into `dist/codening/browser/index.html`,
+so the text and links are there before any JavaScript runs. The output uses
+relative paths (`baseHref: "./"`), so you can upload the `browser` folder to
+any static host, or open `index.html` straight from disk.
+
+## Themes
+
+The site ships with ten color themes. Each theme is one SCSS file in
+`src/styles/themes/` that only sets CSS custom properties
+(`--bg`, `--surface`, `--text`, etc.). Every component uses those tokens and
+never hardcodes a color, so the whole page restyles by switching one
+`data-theme` attribute on the `<html>` tag.
+
+- `src/app/themes.ts` — the theme list (id, display name, dark or light).
+- `src/app/theme.service.ts` — holds the chosen theme, saves it in
+  `localStorage`, and sets the `data-theme` attribute.
+- `src/index.html` — a small inline script applies the saved theme before
+  the page first paints.
+- `scripts/check-contrast.mjs` — checks every theme's text colors against
+  their backgrounds and fails if any pair drops below the WCAG AA ratio of
+  4.5:1. Run it with `node scripts/check-contrast.mjs` after touching any
+  theme file.
+
+To add a theme: add a partial in `src/styles/themes/`, import it in
+`src/styles.scss` under a new `[data-theme="..."]` selector, add it to
+`themes.ts`, and add its id to the list in the inline script in
+`index.html`. The contrast script picks up theme files automatically.
+
+## Picking a final theme
+
+A floating switcher in the bottom-right corner exists only to compare the
+ten skins. When the winner is chosen: change the `data-theme` default in
+`src/index.html` to that theme's id and delete the `<app-theme-switcher />`
+tag from `src/app/app.html` (plus its import in `src/app/app.ts` and the
+`theme-switcher.*` files). Everything else keeps working untouched.
