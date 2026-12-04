@@ -107,4 +107,9 @@ describe('SiteHeader', () => {
     expect(scss).toMatch(/@media \(max-width: 40rem\)[\s\S]*?nav \{[\s\S]*?position: absolute/);
     expect(scss).toMatch(/nav\[data-open='true'\] \{\s*display: flex;\s*\}/);
   });
+
+  it('sits the hamburger at the right edge with the theme toggle to its left', () => {
+    const html = readFileSync('src/app/sections/site-header/site-header.html', 'utf8');
+    expect(html.indexOf('<app-menu-button')).toBeGreaterThan(html.indexOf('class="theme-toggle"'));
+  });
 });

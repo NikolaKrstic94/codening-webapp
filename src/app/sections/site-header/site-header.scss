@@ -68,6 +68,12 @@ nav a:hover {
 }
 
 @media (max-width: 40rem) {
+  // The nav is out of flow below the breakpoint, so the toggle takes over the
+  // auto margin and sits immediately left of the hamburger.
+  .theme-toggle {
+    margin-left: auto;
+  }
+
   // Below the breakpoint the nav becomes a dropdown panel under the header
   // row, disclosed by the hamburger button; the CTA lives inside the panel.
   nav {
