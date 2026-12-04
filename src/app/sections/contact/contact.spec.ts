@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { Contact } from './contact';
-import { INQUIRY_MAILTO, LINKEDIN_URL, WHATSAPP_URL } from '../shared/site-links';
+import { INQUIRY_MAILTO, LINKEDIN_URL, WHATSAPP_URL } from '../../shared/site-links';
 
 describe('Contact', () => {
   function anchorsByHref(): Record<string, HTMLAnchorElement> {

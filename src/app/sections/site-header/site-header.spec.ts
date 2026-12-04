@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { SiteHeader } from './site-header';
-import { ThemeService } from '../theme/theme.service';
-import { INQUIRY_MAILTO } from '../shared/site-links';
+import { ThemeService } from '../../theme/theme.service';
+import { INQUIRY_MAILTO } from '../../shared/site-links';
 
 describe('SiteHeader', () => {
   beforeEach(() => {

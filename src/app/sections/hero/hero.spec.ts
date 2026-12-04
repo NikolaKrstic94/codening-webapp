@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Hero } from './hero';
-import { ThemeService } from '../theme/theme.service';
-import { INQUIRY_MAILTO } from '../shared/site-links';
+import { ThemeService } from '../../theme/theme.service';
+import { INQUIRY_MAILTO } from '../../shared/site-links';
 
 describe('Hero', () => {
   beforeEach(async () => {
