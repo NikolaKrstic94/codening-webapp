@@ -7,10 +7,10 @@ no server or backend needed.
 ## Commands
 
 ```bash
-npm install          # install dependencies
-npm start            # dev server at http://localhost:4200 with live reload
-npm test             # run the test suite once
-npm run build        # production build into dist/codening/browser
+npm install                  # install dependencies
+npm start                    # dev server at http://localhost:4200 with live reload
+npm test -- --watch=false    # run the test suite once
+npm run build                # production build into dist/codening/browser
 npx serve dist/codening/browser   # serve the finished static site locally
 ```
 
@@ -45,7 +45,16 @@ To add a theme: add a partial in `src/styles/themes/`, import it in
 ## Picking a final theme
 
 A floating switcher in the bottom-right corner exists only to compare the
-ten skins. When the winner is chosen: change the `data-theme` default in
-`src/index.html` to that theme's id and delete the `<app-theme-switcher />`
-tag from `src/app/app.html` (plus its import in `src/app/app.ts` and the
-`theme-switcher.*` files). Everything else keeps working untouched.
+ten skins. When the winner is chosen, change three things:
+
+1. `DEFAULT_THEME` in `src/app/themes.ts` — that theme's id (this is what
+   Angular applies on boot and what the logo light/dark choice follows).
+2. the `data-theme` attribute and the fallback in the inline script in
+   `src/index.html` — so the page paints the new default before Angular
+   starts.
+3. delete the `<app-theme-switcher />` tag from `src/app/app.html` (plus
+   its import in `src/app/app.ts` and the `theme-switcher.*` files).
+
+Then run `npm test -- --watch=false` and `node scripts/check-contrast.mjs`;
+the theme guard tests fail loudly if any of the three lists drift apart.
+Everything else keeps working untouched.
