@@ -15,7 +15,7 @@ h2 {
 
 .channels {
   list-style: none;
-  margin: 0;
+  margin: 0 0 1rem;
   padding: 0;
   display: flex;
   gap: 1rem;
@@ -24,8 +24,9 @@ h2 {
 
 .channels a {
   display: inline-block;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius);
   text-decoration: none;
@@ -33,5 +34,17 @@ h2 {
 }
 
 .channels a:hover {
+  background: var(--accent);
   color: var(--on-accent);
+}
+
+.channels a.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.handle {
+  color: var(--text-muted);
+  margin: 0;
 }
