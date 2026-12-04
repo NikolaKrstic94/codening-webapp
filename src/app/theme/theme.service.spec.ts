@@ -129,9 +129,16 @@ describe('ThemeService', () => {
     expect(html).toContain(`<html lang="en" data-theme="${DEFAULT_THEME}">`);
   });
 
+  it('disables every transition for reduced-motion users', () => {
+    const styles = readFileSync('src/styles.scss', 'utf8');
+    const guard = styles.slice(styles.indexOf('@media (prefers-reduced-motion'));
+    // The guard must cover every element, not just body.
+    expect(guard).toContain('*::after');
+    expect(guard).toContain('transition: none');
+  });
+
   it('every theme in the manifest has a stylesheet block in styles.scss', () => {
     const styles = readFileSync('src/styles.scss', 'utf8');
-
     for (const theme of THEMES) {
       expect(styles, `styles.scss must @use the ${theme.id} partial`).toContain(
         `@use 'styles/themes/${theme.id}'`,

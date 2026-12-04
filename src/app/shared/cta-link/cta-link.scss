@@ -35,3 +35,14 @@ a {
 :host.compact a {
   padding: 0.5rem 1rem;
 }
+
+:host.solid a::after {
+  content: '\2192';
+  display: inline-block;
+  margin-left: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+:host.solid a:hover::after {
+  transform: translateX(2px);
+}

@@ -58,9 +58,16 @@ summary:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .skip-link {
