@@ -3,7 +3,6 @@ import { TestBed } from '@angular/core/testing';
 import { CtaLink } from './cta-link';
 
 @Component({
-  standalone: true,
   imports: [CtaLink],
   template: `<app-cta-link href="#x">Email</app-cta-link>`,
 })
@@ -11,7 +10,7 @@ class LabelHarness {}
 
 describe('CtaLink', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [CtaLink] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [CtaLink, LabelHarness] }).compileComponents();
   });
 
   it('renders an anchor with the given href', () => {
@@ -24,7 +23,6 @@ describe('CtaLink', () => {
   });
 
   it('projects the caller content as the label', () => {
-    TestBed.configureTestingModule({ imports: [LabelHarness] });
     const fixture = TestBed.createComponent(LabelHarness);
     fixture.detectChanges();
 
@@ -45,16 +43,25 @@ describe('CtaLink', () => {
     expect(host.classList.contains('solid')).toBe(false);
   });
 
-  it('passes target and rel through to the anchor', () => {
+  it('opens external links in a new tab without opener access', () => {
     const fixture = TestBed.createComponent(CtaLink);
     fixture.componentRef.setInput('href', '#x');
-    fixture.componentRef.setInput('target', '_blank');
-    fixture.componentRef.setInput('rel', 'noopener');
+    fixture.componentRef.setInput('external', true);
     fixture.detectChanges();
 
     const anchor = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
     expect(anchor.getAttribute('target')).toBe('_blank');
     expect(anchor.getAttribute('rel')).toBe('noopener');
+  });
+
+  it('leaves internal links without target or rel', () => {
+    const fixture = TestBed.createComponent(CtaLink);
+    fixture.componentRef.setInput('href', '#about');
+    fixture.detectChanges();
+
+    const anchor = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
+    expect(anchor.getAttribute('target')).toBeNull();
+    expect(anchor.getAttribute('rel')).toBeNull();
   });
 
   it('defaults to a solid normal-size link', () => {

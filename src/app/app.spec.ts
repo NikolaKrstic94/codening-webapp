@@ -8,12 +8,6 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
   it('renders the composed landing page in order', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
@@ -23,8 +17,12 @@ describe('App', () => {
       'What took a team of five now takes one.',
     );
     const regions = ['app-site-header', 'app-hero', 'app-about', 'app-contact', 'app-site-footer'];
-    const found = regions.filter((selector) => compiled.querySelector(selector)).join(',');
-    expect(found).toBe(regions.join(','));
+    const actual = [
+      ...compiled.querySelectorAll(
+        'app-site-header, app-hero, app-about, app-contact, app-site-footer',
+      ),
+    ].map((el) => el.tagName.toLowerCase());
+    expect(actual).toEqual(regions);
     expect(compiled.querySelector('a.skip-link')?.getAttribute('href')).toBe('#main');
     expect(compiled.querySelector('main')?.getAttribute('id')).toBe('main');
     expect(compiled.querySelector('app-about section')?.getAttribute('id')).toBe('about');

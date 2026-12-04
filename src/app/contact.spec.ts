@@ -34,7 +34,7 @@ describe('Contact', () => {
     expect(links[2].classList.contains('outline')).toBe(true);
   });
 
-  it('opens WhatsApp and LinkedIn in a new tab without leaking referrer', () => {
+  it('opens WhatsApp and LinkedIn in a new tab without opener access', () => {
     const anchors = anchorsByHref();
 
     for (const href of [WHATSAPP_URL, LINKEDIN_URL]) {

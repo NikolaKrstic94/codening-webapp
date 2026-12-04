@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { SiteHeader } from './site-header';
 import { ThemeService } from './theme.service';
+import { INQUIRY_MAILTO } from './site-links';
 
 describe('SiteHeader', () => {
   beforeEach(() => {
@@ -37,6 +38,6 @@ describe('SiteHeader', () => {
     );
     expect(hrefs).toContain('#about');
     expect(hrefs).toContain('#contact');
-    expect(hrefs).toContain('mailto:codening.life@gmail.com?subject=Codening%20project%20inquiry');
+    expect(hrefs).toContain(INQUIRY_MAILTO);
   });
 });

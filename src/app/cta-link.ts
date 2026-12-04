@@ -16,6 +16,5 @@ export class CtaLink {
   readonly href = input.required<string>();
   readonly variant = input<'solid' | 'outline'>('solid');
   readonly size = input<'compact' | 'normal'>('normal');
-  readonly target = input<string | null>(null);
-  readonly rel = input<string | null>(null);
+  readonly external = input(false);
 }

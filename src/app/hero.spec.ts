@@ -5,6 +5,8 @@ import { INQUIRY_MAILTO } from './site-links';
 
 describe('Hero', () => {
   beforeEach(async () => {
+    localStorage.clear();
+    TestBed.resetTestingModule();
     await TestBed.configureTestingModule({
       imports: [Hero],
     }).compileComponents();
