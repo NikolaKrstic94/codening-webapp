@@ -1,15 +1,17 @@
 <section id="contact" class="inner">
   <h2>Contact</h2>
-  <p class="lead">Tell me what you need built — a reply usually comes the same day.</p>
+  <p class="section-lead">Tell me what you need built — a reply usually comes the same day.</p>
   <ul class="channels">
     <li>
-      <a class="primary" [href]="whatsappHref" target="_blank" rel="noopener">WhatsApp</a>
+      <app-cta-link [href]="whatsappHref" target="_blank" rel="noopener">WhatsApp</app-cta-link>
     </li>
     <li>
-      <a [href]="emailHref">Email</a>
+      <app-cta-link variant="outline" [href]="emailHref">Email</app-cta-link>
     </li>
     <li>
-      <a [href]="linkedinHref" target="_blank" rel="noopener">LinkedIn</a>
+      <app-cta-link variant="outline" [href]="linkedinHref" target="_blank" rel="noopener"
+        >LinkedIn</app-cta-link
+      >
     </li>
   </ul>
   <p class="handle">WhatsApp +971 58 538 8694</p>

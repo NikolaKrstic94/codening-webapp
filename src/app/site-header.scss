@@ -33,15 +33,3 @@ nav a {
 nav a:hover {
   color: var(--accent);
 }
-
-.cta {
-  background: var(--accent);
-  color: var(--on-accent);
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius);
-  font-weight: 600;
-}
-
-.cta:hover {
-  color: var(--on-accent);
-}

@@ -9,7 +9,7 @@ h2 {
   margin: 0 0 1rem;
 }
 
-.lead {
+.section-lead {
   margin: 0 0 2rem;
 }
 
@@ -20,28 +20,6 @@ h2 {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
-}
-
-.channels a {
-  display: inline-block;
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.channels a:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.channels a.primary {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
 }
 
 .handle {

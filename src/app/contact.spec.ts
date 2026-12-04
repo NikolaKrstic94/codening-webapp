@@ -23,11 +23,15 @@ describe('Contact', () => {
   });
 
   it('makes WhatsApp the primary solid button', () => {
-    const anchors = anchorsByHref();
+    const fixture = TestBed.createComponent(Contact);
+    fixture.detectChanges();
+    const links = fixture.nativeElement.querySelectorAll('app-cta-link');
 
-    expect(anchors[WHATSAPP_URL].classList.contains('primary')).toBe(true);
-    expect(anchors[INQUIRY_MAILTO].classList.contains('primary')).toBe(false);
-    expect(anchors[LINKEDIN_URL].classList.contains('primary')).toBe(false);
+    expect(links[0].classList.contains('solid')).toBe(true);
+    expect(links[1].classList.contains('solid')).toBe(false);
+    expect(links[2].classList.contains('solid')).toBe(false);
+    expect(links[1].classList.contains('outline')).toBe(true);
+    expect(links[2].classList.contains('outline')).toBe(true);
   });
 
   it('opens WhatsApp and LinkedIn in a new tab without leaking referrer', () => {
