@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="brand-navy">
+<html lang="en" data-theme="midnight-cyan">
   <head>
     <meta charset="utf-8" />
     <title>Codening — web applications built end to end by one studio</title>
@@ -24,18 +24,7 @@
       // never see the default theme flash. Angular re-reads and re-applies
       // the same value when it starts.
       (function () {
-        var themes = [
-          'brand-navy',
-          'brand-paper',
-          'midnight-cyan',
-          'terminal-green',
-          'slate-mono',
-          'warm-sand',
-          'deep-teal',
-          'high-contrast',
-          'soft-mint',
-          'cyan-green',
-        ];
+        var themes = ['midnight-cyan', 'daylight-cyan'];
         try {
           var saved = localStorage.getItem('codening-theme');
           if (saved && themes.indexOf(saved) !== -1) {

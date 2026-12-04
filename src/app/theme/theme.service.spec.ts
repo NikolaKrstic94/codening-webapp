@@ -14,11 +14,11 @@ describe('ThemeService', () => {
     return TestBed.inject(ThemeService);
   }
 
-  it('defaults to brand-navy and sets data-theme attribute when storage is empty', () => {
+  it('defaults to midnight-cyan and sets data-theme attribute when storage is empty', () => {
     const service = freshService();
 
-    expect(service.theme()).toBe('brand-navy');
-    expect(document.documentElement.dataset['theme']).toBe('brand-navy');
+    expect(service.theme()).toBe('midnight-cyan');
+    expect(document.documentElement.dataset['theme']).toBe('midnight-cyan');
   });
 
   it('falls back to default for unknown stored value', () => {
@@ -31,24 +31,41 @@ describe('ThemeService', () => {
   });
 
   it('restores valid stored theme', () => {
-    localStorage.setItem(THEME_STORAGE_KEY, 'terminal-green');
+    localStorage.setItem(THEME_STORAGE_KEY, 'daylight-cyan');
 
     const service = freshService();
 
-    expect(service.theme()).toBe('terminal-green');
-    expect(service.isDark()).toBe(true);
-    expect(document.documentElement.dataset['theme']).toBe('terminal-green');
+    expect(service.theme()).toBe('daylight-cyan');
+    expect(service.isDark()).toBe(false);
+    expect(document.documentElement.dataset['theme']).toBe('daylight-cyan');
   });
 
   it('setTheme updates signal, attribute and storage', () => {
     const service = freshService();
 
-    service.setTheme('soft-mint');
+    service.setTheme('daylight-cyan');
 
-    expect(service.theme()).toBe('soft-mint');
+    expect(service.theme()).toBe('daylight-cyan');
     expect(service.isDark()).toBe(false);
-    expect(document.documentElement.dataset['theme']).toBe('soft-mint');
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('soft-mint');
+    expect(document.documentElement.dataset['theme']).toBe('daylight-cyan');
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('daylight-cyan');
+  });
+
+  it('toggle flips between the dark and the light theme', () => {
+    const service = freshService();
+
+    service.toggle();
+
+    expect(service.theme()).toBe('daylight-cyan');
+    expect(service.isDark()).toBe(false);
+    expect(document.documentElement.dataset['theme']).toBe('daylight-cyan');
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('daylight-cyan');
+
+    service.toggle();
+
+    expect(service.theme()).toBe('midnight-cyan');
+    expect(service.isDark()).toBe(true);
+    expect(document.documentElement.dataset['theme']).toBe('midnight-cyan');
   });
 
   it('does not touch document or storage when rendering on the server platform', () => {
@@ -78,9 +95,9 @@ describe('ThemeService', () => {
       expect(service.theme()).toBe(DEFAULT_THEME);
       expect(document.documentElement.dataset['theme']).toBe(DEFAULT_THEME);
 
-      expect(() => service.setTheme('deep-teal')).not.toThrow();
-      expect(service.theme()).toBe('deep-teal');
-      expect(document.documentElement.dataset['theme']).toBe('deep-teal');
+      expect(() => service.setTheme('daylight-cyan')).not.toThrow();
+      expect(service.theme()).toBe('daylight-cyan');
+      expect(document.documentElement.dataset['theme']).toBe('daylight-cyan');
     } finally {
       Storage.prototype.getItem = originalGet;
       Storage.prototype.setItem = originalSet;
@@ -90,40 +107,11 @@ describe('ThemeService', () => {
   it('exposes the full theme manifest in order with unique ids', () => {
     const service = freshService();
 
-    const expectedIds: ThemeId[] = [
-      'brand-navy',
-      'brand-paper',
-      'midnight-cyan',
-      'terminal-green',
-      'slate-mono',
-      'warm-sand',
-      'deep-teal',
-      'high-contrast',
-      'soft-mint',
-      'cyan-green',
-    ];
+    const expectedIds: ThemeId[] = ['midnight-cyan', 'daylight-cyan'];
     expect(service.themes.map((t) => t.id)).toEqual(expectedIds);
     expect(new Set(service.themes.map((t) => t.id)).size).toBe(THEMES.length);
-    expect(service.themes.map((t) => t.label)).toEqual([
-      'Brand Navy',
-      'Brand Paper',
-      'Midnight Cyan',
-      'Terminal Green',
-      'Slate Mono',
-      'Warm Sand',
-      'Deep Teal',
-      'High Contrast',
-      'Soft Mint',
-      'Cyan & Green',
-    ]);
-    expect(service.themes.filter((t) => t.dark).map((t) => t.id)).toEqual([
-      'brand-navy',
-      'midnight-cyan',
-      'terminal-green',
-      'slate-mono',
-      'deep-teal',
-      'high-contrast',
-    ]);
+    expect(service.themes.map((t) => t.label)).toEqual(['Midnight Cyan', 'Daylight Cyan']);
+    expect(service.themes.filter((t) => t.dark).map((t) => t.id)).toEqual(['midnight-cyan']);
   });
 
   it('index.html restores the saved theme before Angular starts', () => {

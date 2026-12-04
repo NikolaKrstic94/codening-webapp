@@ -28,7 +28,7 @@ describe('Hero', () => {
     expect(img.getAttribute('ngSrc')).toContain('codening-full-logo-light.png');
     expect(img.getAttribute('alt')).toBe('Codening');
 
-    TestBed.inject(ThemeService).setTheme('brand-paper');
+    TestBed.inject(ThemeService).setTheme('daylight-cyan');
     fixture.detectChanges();
     const switched: HTMLImageElement = fixture.nativeElement.querySelector('img')!;
     expect(switched.getAttribute('ngSrc')).toContain('codening-full-logo-dark.png');

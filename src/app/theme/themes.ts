@@ -1,14 +1,4 @@
-export type ThemeId =
-  | 'brand-navy'
-  | 'brand-paper'
-  | 'midnight-cyan'
-  | 'terminal-green'
-  | 'slate-mono'
-  | 'warm-sand'
-  | 'deep-teal'
-  | 'high-contrast'
-  | 'soft-mint'
-  | 'cyan-green';
+export type ThemeId = 'midnight-cyan' | 'daylight-cyan';
 
 export interface Theme {
   readonly id: ThemeId;
@@ -17,18 +7,10 @@ export interface Theme {
 }
 
 export const THEMES: readonly Theme[] = [
-  { id: 'brand-navy', label: 'Brand Navy', dark: true },
-  { id: 'brand-paper', label: 'Brand Paper', dark: false },
   { id: 'midnight-cyan', label: 'Midnight Cyan', dark: true },
-  { id: 'terminal-green', label: 'Terminal Green', dark: true },
-  { id: 'slate-mono', label: 'Slate Mono', dark: true },
-  { id: 'warm-sand', label: 'Warm Sand', dark: false },
-  { id: 'deep-teal', label: 'Deep Teal', dark: true },
-  { id: 'high-contrast', label: 'High Contrast', dark: true },
-  { id: 'soft-mint', label: 'Soft Mint', dark: false },
-  { id: 'cyan-green', label: 'Cyan & Green', dark: false },
+  { id: 'daylight-cyan', label: 'Daylight Cyan', dark: false },
 ];
 
-export const DEFAULT_THEME: ThemeId = 'brand-navy';
+export const DEFAULT_THEME: ThemeId = 'midnight-cyan';
 
 export const THEME_STORAGE_KEY = 'codening-theme';

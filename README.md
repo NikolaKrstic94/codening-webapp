@@ -24,43 +24,30 @@ line above, or any static host.
 
 ## Themes
 
-The site ships with ten color themes. Each theme is one SCSS file in
+The site ships with two color themes: **Midnight Cyan** (the default, dark)
+and its light counterpart **Daylight Cyan**. Each theme is one SCSS file in
 `src/styles/themes/` that only sets CSS custom properties
 (`--bg`, `--surface`, `--text`, etc.). Every component uses those tokens and
 never hardcodes a color, so the whole page restyles by switching one
 `data-theme` attribute on the `<html>` tag.
 
-- `src/app/themes.ts` — the theme list (id, display name, dark or light).
-- `src/app/theme.service.ts` — holds the chosen theme, saves it in
+- `src/app/theme/themes.ts` — the theme list (id, display name, dark or light).
+- `src/app/theme/theme.service.ts` — holds the chosen theme, saves it in
   `localStorage`, and sets the `data-theme` attribute.
 - `src/index.html` — a small inline script applies the saved theme before
   the page first paints.
+- The sun/moon button in the header's top-right corner toggles between the
+  two themes.
 - `scripts/check-contrast.mjs` — checks every theme's text colors against
   their backgrounds and fails if any pair drops below the WCAG AA ratio of
-  4.5:1. Run it with `node scripts/check-contrast.mjs` after touching any
-  theme file.
+  4.5:1. Run it with `npm run check:contrast` after touching any theme file.
 
 To add a theme: add a partial in `src/styles/themes/`, import it in
 `src/styles.scss` under a new `[data-theme="..."]` selector, add it to
 `themes.ts`, and add its id to the list in the inline script in
-`index.html`. The contrast script picks up theme files automatically.
-
-## Picking a final theme
-
-A floating switcher in the bottom-right corner exists only to compare the
-ten skins. When the winner is chosen, change three things:
-
-1. `DEFAULT_THEME` in `src/app/themes.ts` — that theme's id (this is what
-   Angular applies on boot and what the logo light/dark choice follows).
-2. the `data-theme` attribute and the fallback in the inline script in
-   `src/index.html` — so the page paints the new default before Angular
-   starts.
-3. delete the `<app-theme-switcher />` tag from `src/app/app.html` (plus
-   its import in `src/app/app.ts` and the `theme-switcher.*` files).
-
-Then run `npm test -- --watch=false` and `node scripts/check-contrast.mjs`;
-the theme guard tests fail loudly if any of the three lists drift apart.
-Everything else keeps working untouched.
+`index.html`. The contrast script picks up theme files automatically. The
+header toggle flips between whichever theme is marked dark and whichever is
+marked light in `themes.ts`, so a third theme would need its own control.
 
 ## Guards and formatting
 

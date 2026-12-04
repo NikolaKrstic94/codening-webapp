@@ -27,6 +27,14 @@ export class ThemeService {
     this.persist(id);
   }
 
+  // Flips between the dark and the light theme in the manifest.
+  toggle(): void {
+    const next = THEMES.find((theme) => theme.dark !== this.isDark());
+    if (next) {
+      this.setTheme(next.id);
+    }
+  }
+
   private readStoredTheme(): ThemeId {
     try {
       const stored = localStorage.getItem(THEME_STORAGE_KEY);

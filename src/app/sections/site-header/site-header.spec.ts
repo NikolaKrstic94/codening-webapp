@@ -22,7 +22,7 @@ describe('SiteHeader', () => {
 
   it('shows the light-cut logo art after switching to a light theme', () => {
     const fixture = TestBed.createComponent(SiteHeader);
-    TestBed.inject(ThemeService).setTheme('brand-paper');
+    TestBed.inject(ThemeService).setTheme('daylight-cyan');
     fixture.detectChanges();
 
     const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
@@ -39,5 +39,35 @@ describe('SiteHeader', () => {
     expect(hrefs).toContain('#about');
     expect(hrefs).toContain('#contact');
     expect(hrefs).toContain(INQUIRY_MAILTO);
+  });
+
+  it('offers a sun icon on dark themes that switches to the light theme', () => {
+    const fixture = TestBed.createComponent(SiteHeader);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const toggle = compiled.querySelector('button.theme-toggle') as HTMLButtonElement;
+    expect(toggle.getAttribute('aria-label')).toBe('Switch to light theme');
+    expect(toggle.querySelector('circle')).not.toBeNull();
+
+    toggle.click();
+    fixture.detectChanges();
+
+    expect(TestBed.inject(ThemeService).theme()).toBe('daylight-cyan');
+    expect(
+      (compiled.querySelector('button.theme-toggle') as HTMLButtonElement).getAttribute(
+        'aria-label',
+      ),
+    ).toBe('Switch to dark theme');
+  });
+
+  it('shows a moon icon on light themes', () => {
+    TestBed.inject(ThemeService).setTheme('daylight-cyan');
+    const fixture = TestBed.createComponent(SiteHeader);
+    fixture.detectChanges();
+
+    const toggle = fixture.nativeElement.querySelector('button.theme-toggle');
+    expect(toggle.getAttribute('aria-label')).toBe('Switch to dark theme');
+    expect(toggle.querySelector('circle')).toBeNull();
   });
 });
