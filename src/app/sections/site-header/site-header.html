@@ -6,11 +6,12 @@
       <img ngSrc="assets/codening-co-dark.png" width="882" height="603" alt="Codening" />
     }
   </a>
-  <nav aria-label="Page sections">
+  <nav id="site-nav" aria-label="Page sections" [attr.data-open]="navOpen()">
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
     <app-cta-link size="compact" [href]="inquiryHref">Get in touch</app-cta-link>
   </nav>
+  <app-menu-button [(open)]="navOpen" />
   <button
     type="button"
     class="theme-toggle"

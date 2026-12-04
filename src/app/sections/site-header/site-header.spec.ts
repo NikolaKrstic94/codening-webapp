@@ -84,15 +84,27 @@ describe('SiteHeader', () => {
     expect(toggle.querySelector('circle')).toBeNull();
   });
 
-  it('keeps the theme toggle on the first header line at narrow widths', () => {
-    // Below 40rem the header row cannot hold the anchor links, the CTA and
-    // the toggle, so the links drop out and the toggle stays on line one.
+  it('discloses the nav from the hamburger button on narrow screens', () => {
+    const fixture = TestBed.createComponent(SiteHeader);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const nav = compiled.querySelector('nav#site-nav') as HTMLElement;
+    expect(nav.getAttribute('data-open')).toBe('false');
+
+    const button = compiled.querySelector('app-menu-button button') as HTMLButtonElement;
+    button.click();
+    fixture.detectChanges();
+    expect(nav.getAttribute('data-open')).toBe('true');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(nav.getAttribute('data-open')).toBe('false');
+  });
+
+  it('turns the nav into a dropdown panel below the narrow breakpoint', () => {
     const scss = readFileSync('src/app/sections/site-header/site-header.scss', 'utf8');
-    expect(scss).toMatch(/@media \(max-width: 40rem\)[\s\S]*?nav > a \{\s*display: none;\s*\}/);
-    // Below 360px even brand + CTA + toggle cannot share the row, so the CTA
-    // drops out too and the header stays one line down to the smallest phones.
-    expect(scss).toMatch(
-      /@media \(max-width: 359px\)[\s\S]*?nav app-cta-link \{\s*display: none;\s*\}/,
-    );
+    expect(scss).toMatch(/@media \(max-width: 40rem\)[\s\S]*?nav \{[\s\S]*?position: absolute/);
+    expect(scss).toMatch(/nav\[data-open='true'\] \{\s*display: flex;\s*\}/);
   });
 });
