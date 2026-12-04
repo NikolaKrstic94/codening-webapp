@@ -1,5 +1,6 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { readFileSync } from 'node:fs';
 import { ThemeService } from './theme.service';
 import { DEFAULT_THEME, THEMES, THEME_STORAGE_KEY, ThemeId } from './themes';
 
@@ -122,5 +123,19 @@ describe('ThemeService', () => {
       'deep-teal',
       'high-contrast',
     ]);
+  });
+
+  it('index.html restores the saved theme before Angular starts', () => {
+    const html = readFileSync('src/index.html', 'utf8');
+
+    const inline = html.match(/<script>([\s\S]*?)<\/script>/);
+    expect(inline, 'index.html needs an inline script').not.toBeNull();
+    const body = inline![1];
+    expect(body).toContain(THEME_STORAGE_KEY);
+    for (const theme of THEMES) {
+      expect(body).toContain(`'${theme.id}'`);
+    }
+    expect(body).toContain('documentElement');
+    expect(html.indexOf('<script>')).toBeLessThan(html.indexOf('</head>'));
   });
 });

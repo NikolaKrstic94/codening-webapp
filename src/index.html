@@ -10,6 +10,31 @@
       content="Codening is a one-person web application studio: design, build and maintenance of modern web apps."
     />
     <link rel="icon" href="assets/codening-co-light.png" />
+    <script>
+      // Apply the saved theme before first paint so returning visitors
+      // never see the default theme flash. Angular re-reads and re-applies
+      // the same value when it starts.
+      (function () {
+        var themes = [
+          'brand-navy',
+          'brand-paper',
+          'midnight-cyan',
+          'terminal-green',
+          'slate-mono',
+          'warm-sand',
+          'deep-teal',
+          'high-contrast',
+          'soft-mint',
+          'cyan-green',
+        ];
+        try {
+          var saved = localStorage.getItem('codening-theme');
+          if (saved && themes.indexOf(saved) !== -1) {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <app-root></app-root>
