@@ -26,6 +26,7 @@ const expectations = [
     /name="twitter:image"\s+content="https:\/\/codening\.com\/assets\/og-image\.png"/g,
     1,
   ],
+  ['no render-blocking stylesheet links', /<link\s+rel="stylesheet"/g, 0],
 ];
 
 let failed = 0;
