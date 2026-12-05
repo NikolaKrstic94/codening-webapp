@@ -48,7 +48,12 @@ export class ThemeService {
   }
 
   private applyToDocument(): void {
-    document.documentElement.dataset['theme'] = this.theme();
+    const id = this.theme();
+    document.documentElement.dataset['theme'] = id;
+    const color = THEMES.find((theme) => theme.id === id)?.themeColor;
+    if (color) {
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
+    }
   }
 
   private persist(id: ThemeId): void {

@@ -1,5 +1,4 @@
-import { Component, ElementRef, HostListener } from '@angular/core';
-import { model } from '@angular/core';
+import { Component, ElementRef, HostListener, model, viewChild } from '@angular/core';
 
 /**
  * The narrow-screen navigation disclosure: a hamburger button that toggles a
@@ -15,6 +14,8 @@ import { model } from '@angular/core';
 export class MenuButton {
   open = model(false);
 
+  private readonly trigger = viewChild<ElementRef<HTMLButtonElement>>('trigger');
+
   constructor(private host: ElementRef<HTMLElement>) {}
 
   toggle() {
@@ -25,14 +26,20 @@ export class MenuButton {
   onEscape() {
     if (this.open()) {
       this.open.set(false);
+      this.trigger()?.nativeElement.focus();
     }
   }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
     const target = event.target as Node | null;
-    if (this.open() && target && !this.host.nativeElement.contains(target)) {
-      this.open.set(false);
+    if (!this.open() || !target || this.host.nativeElement.contains(target)) {
+      return;
     }
+    const navPanel = document.getElementById('site-nav');
+    if (navPanel?.contains(target)) {
+      return;
+    }
+    this.open.set(false);
   }
 }

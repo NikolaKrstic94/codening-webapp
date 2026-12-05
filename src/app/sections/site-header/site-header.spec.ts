@@ -9,24 +9,25 @@ describe('SiteHeader', () => {
     TestBed.resetTestingModule();
   });
 
-  it('shows the dark-cut full logo art while a dark theme is active', () => {
+  it('renders both dark and light downsized logos for CSS-driven first-paint theme switching', () => {
     const fixture = TestBed.createComponent(SiteHeader);
     fixture.detectChanges();
 
-    const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
-    expect(img.getAttribute('src')).toContain('codening-full-logo-light.png');
-    expect(img.getAttribute('alt')).toBe('Codening');
-    expect(img.getAttribute('width')).toBe('1093');
-    expect(img.getAttribute('height')).toBe('232');
-  });
+    const brand: HTMLAnchorElement = fixture.nativeElement.querySelector('a.brand');
+    expect(brand.getAttribute('aria-label')).toBe('Codening — back to top');
 
-  it('shows the light-cut full logo art after switching to a light theme', () => {
-    const fixture = TestBed.createComponent(SiteHeader);
-    TestBed.inject(ThemeService).setTheme('daylight-cyan');
-    fixture.detectChanges();
+    const darkImg: HTMLImageElement = fixture.nativeElement.querySelector('img.logo-for-dark');
+    const lightImg: HTMLImageElement = fixture.nativeElement.querySelector('img.logo-for-light');
+    expect(darkImg.getAttribute('src')).toContain('codening-full-logo-light.png');
+    expect(lightImg.getAttribute('src')).toContain('codening-full-logo-dark.png');
+    expect(darkImg.getAttribute('width')).toBe('360');
+    expect(darkImg.getAttribute('height')).toBe('76');
+    expect(darkImg.getAttribute('alt')).toBe('');
+    expect(lightImg.getAttribute('alt')).toBe('');
 
-    const img: HTMLImageElement = fixture.nativeElement.querySelector('img');
-    expect(img.getAttribute('src')).toContain('codening-full-logo-dark.png');
+    const scss = readFileSync('src/app/sections/site-header/site-header.scss', 'utf8');
+    expect(scss).toContain(":host-context([data-theme='daylight-cyan']) .brand img.logo-for-dark");
+    expect(scss).toContain(":host-context([data-theme='daylight-cyan']) .brand img.logo-for-light");
   });
 
   it('links to every page section and directs the CTA to #contact', () => {

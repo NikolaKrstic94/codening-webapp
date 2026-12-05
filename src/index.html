@@ -38,24 +38,50 @@
       name="twitter:image:alt"
       content="Codening — Websites, landing pages and apps built by one developer"
     />
-    <link rel="icon" href="favicon.ico" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Codening",
+        "url": "https://codening.com/",
+        "image": "https://codening.com/assets/og-image.png",
+        "description": "Websites, landing pages, and web applications built start to finish by one experienced developer.",
+        "email": "codening.life@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dubai",
+          "addressCountry": "AE"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Nikola Krstić",
+          "jobTitle": "Web Developer",
+          "sameAs": ["https://www.linkedin.com/in/nikolakrstic94"]
+        }
+      }
+    </script>
     <script>
       // Apply the saved theme before first paint so returning visitors
       // never see the default theme flash. Angular re-reads and re-applies
       // the same value when it starts.
       (function () {
-        var themes = ['midnight-cyan', 'daylight-cyan'];
+        var themeColors = { 'midnight-cyan': '#060b14', 'daylight-cyan': '#f1f5f9' };
         try {
           var saved = localStorage.getItem('codening-theme');
-          if (saved && themes.indexOf(saved) !== -1) {
+          if (saved && themeColors[saved]) {
             document.documentElement.dataset.theme = saved;
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', themeColors[saved]);
           }
         } catch (e) {}
       })();

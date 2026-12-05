@@ -17,7 +17,12 @@
             <h3>WhatsApp <span class="note">/ fastest</span></h3>
             <p class="handle">+971 58 538 8694</p>
           </div>
-          <app-cta-link size="compact" tone="whatsapp" [href]="whatsappHref" [external]="true"
+          <app-cta-link
+            size="compact"
+            tone="whatsapp"
+            [href]="whatsappHref"
+            [external]="true"
+            ariaLabel="Message on WhatsApp (opens in a new tab)"
             >Message</app-cta-link
           >
         </li>
@@ -26,7 +31,11 @@
             <h3>Email</h3>
             <p class="handle">codening.life@gmail.com</p>
           </div>
-          <app-cta-link size="compact" variant="outline" [href]="emailHref"
+          <app-cta-link
+            size="compact"
+            variant="outline"
+            [href]="emailHref"
+            ariaLabel="Send email to codening.life@gmail.com"
             >Send email</app-cta-link
           >
         </li>

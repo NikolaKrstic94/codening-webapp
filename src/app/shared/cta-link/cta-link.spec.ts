@@ -73,4 +73,14 @@ describe('CtaLink', () => {
     expect(host.classList.contains('solid')).toBe(true);
     expect(host.classList.contains('compact')).toBe(false);
   });
+
+  it('forwards an optional ariaLabel to the anchor', () => {
+    const fixture = TestBed.createComponent(CtaLink);
+    fixture.componentRef.setInput('href', '#x');
+    fixture.componentRef.setInput('ariaLabel', 'Message on WhatsApp (opens in a new tab)');
+    fixture.detectChanges();
+
+    const anchor = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
+    expect(anchor.getAttribute('aria-label')).toBe('Message on WhatsApp (opens in a new tab)');
+  });
 });
