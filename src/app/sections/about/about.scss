@@ -3,20 +3,136 @@
   border-top: 1px solid var(--border);
 }
 
-.inner {
-  padding-block: clamp(4rem, 8vw, 6.5rem);
-}
-
-h2 {
-  margin: 0 0 1.5rem;
-}
-
-p {
-  max-width: 46rem;
+.portrait-card {
   margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.portrait-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 1.5rem;
+}
+
+.monogram {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.fallback-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.portrait-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+}
+
+.portrait-caption {
+  padding: 0.875rem 1.125rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.portrait-caption strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.portrait-caption span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.bio h2 {
+  margin-bottom: 1.25rem;
+}
+
+.bio-lead {
+  margin: 0 0 1.125rem;
+  max-width: 40rem;
+  color: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.bio-body {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 .facts {
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  max-width: 40rem;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
-  margin: 1rem 0 0;
+  padding-top: 0.1875rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text);
+}
+
+@media (max-width: 56rem) {
+  .portrait-card {
+    max-width: 18rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .facts div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
 }

@@ -1,7 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, HostListener, inject, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { ThemeService } from '../../theme/theme.service';
-import { INQUIRY_MAILTO } from '../../shared/site-links';
 import { CtaLink } from '../../shared/cta-link/cta-link';
 import { MenuButton } from '../../shared/menu-button/menu-button';
 
@@ -13,10 +12,25 @@ import { MenuButton } from '../../shared/menu-button/menu-button';
 })
 export class SiteHeader {
   protected readonly themeService = inject(ThemeService);
-  protected readonly inquiryHref = INQUIRY_MAILTO;
   protected readonly navOpen = signal(false);
+  protected readonly drawerAnimated = signal(false);
+
+  protected onNavToggle(open: boolean) {
+    this.drawerAnimated.set(true);
+    this.navOpen.set(open);
+  }
 
   closeNav() {
-    this.navOpen.set(false);
+    if (this.navOpen()) {
+      this.drawerAnimated.set(true);
+      this.navOpen.set(false);
+    }
+  }
+
+  @HostListener('window:resize')
+  onResize() {
+    if (!this.navOpen()) {
+      this.drawerAnimated.set(false);
+    }
   }
 }

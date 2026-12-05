@@ -65,7 +65,7 @@ describe('MenuButton', () => {
     const scss = readFileSync('src/app/shared/menu-button/menu-button.scss', 'utf8');
     expect(scss).toMatch(/:host \{\s*display: none;\s*\}/);
     expect(scss).toMatch(
-      /@media \(max-width: 40rem\)[\s\S]*?:host \{\s*display: inline-flex;\s*\}/,
+      /@media \(max-width: 52rem\)[\s\S]*?:host \{\s*display: inline-flex;\s*\}/,
     );
   });
 });

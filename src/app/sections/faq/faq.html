@@ -1,0 +1,42 @@
+<section id="faq" class="inner section-band">
+  <div class="editorial-split">
+    <div class="editorial-rail">
+      <p class="kicker">04 / Common questions</p>
+      <h2>Common questions.</h2>
+      <p class="section-lead">
+        Still not sure about something? Send a quick message and we can talk it through.
+      </p>
+    </div>
+
+    <div class="faq-list">
+      @for (item of items; track item.question; let i = $index) {
+        <div class="faq-item" [class.open]="isOpen(i)">
+          <h3>
+            <button
+              type="button"
+              class="faq-trigger"
+              [id]="'faq-trigger-' + i"
+              [attr.aria-expanded]="isOpen(i)"
+              [attr.aria-controls]="'faq-panel-' + i"
+              (click)="toggle(i)"
+            >
+              <span>{{ item.question }}</span>
+              <span class="icon" aria-hidden="true">+</span>
+            </button>
+          </h3>
+          <div
+            class="faq-panel"
+            role="region"
+            [id]="'faq-panel-' + i"
+            [attr.aria-labelledby]="'faq-trigger-' + i"
+            [attr.inert]="isOpen(i) ? null : ''"
+          >
+            <div class="faq-panel-inner">
+              <p>{{ item.answer }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

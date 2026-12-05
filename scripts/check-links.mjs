@@ -8,9 +8,9 @@ const html = readFileSync('dist/codening/browser/index.html', 'utf8');
 
 const expectations = [
   [
-    'inquiry mailto anchors',
+    'inquiry mailto anchor',
     /href="mailto:codening\.life@gmail\.com\?subject=Codening%20project%20inquiry"/g,
-    3,
+    1,
   ],
   ['WhatsApp prefilled link', /href="https:\/\/wa\.me\/971585388694\?text=/g, 1],
   ['LinkedIn link', /href="https:\/\/www\.linkedin\.com\/in\/nikolakrstic94"/g, 1],

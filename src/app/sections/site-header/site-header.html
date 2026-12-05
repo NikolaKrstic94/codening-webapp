@@ -1,15 +1,34 @@
 <header class="inner">
   <a class="brand" href="#top" aria-label="Codening">
     @if (themeService.isDark()) {
-      <img ngSrc="assets/codening-co-light.png" width="882" height="603" alt="Codening" />
+      <img
+        ngSrc="assets/codening-full-logo-light.png"
+        width="1093"
+        height="232"
+        alt="Codening"
+        priority
+      />
     } @else {
-      <img ngSrc="assets/codening-co-dark.png" width="882" height="603" alt="Codening" />
+      <img
+        ngSrc="assets/codening-full-logo-dark.png"
+        width="1093"
+        height="232"
+        alt="Codening"
+        priority
+      />
     }
   </a>
-  <nav id="site-nav" aria-label="Page sections" [attr.data-open]="navOpen()">
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <app-cta-link size="compact" [href]="inquiryHref">Get in touch</app-cta-link>
+  <nav
+    id="site-nav"
+    aria-label="Page sections"
+    [attr.data-open]="navOpen()"
+    [attr.data-animated]="drawerAnimated()"
+  >
+    <a href="#about" (click)="closeNav()">About</a>
+    <a href="#services" (click)="closeNav()">Services</a>
+    <a href="#process" (click)="closeNav()">Process</a>
+    <a href="#faq" (click)="closeNav()">FAQ</a>
+    <app-cta-link size="compact" href="#contact" (click)="closeNav()">Get in touch</app-cta-link>
   </nav>
   <button
     type="button"
@@ -50,5 +69,5 @@
     }
   </button>
   <div class="nav-backdrop" [class.open]="navOpen()" (click)="closeNav()"></div>
-  <app-menu-button [(open)]="navOpen" />
+  <app-menu-button [open]="navOpen()" (openChange)="onNavToggle($event)" />
 </header>

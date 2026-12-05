@@ -7,13 +7,25 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  overflow-x: clip;
+}
+
 body {
+  --surface-hover: color-mix(in srgb, var(--surface) 75%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+  --border-subtle: color-mix(in srgb, var(--border) 60%, transparent);
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 1.125rem;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   transition:
     background-color 0.25s ease,
     color 0.25s ease;
@@ -23,27 +35,68 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
+  margin: 0;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
   letter-spacing: -0.015em;
 }
 
 .kicker {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--accent);
   margin: 0 0 0.75rem;
+}
+
+.section-lead {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0;
 }
 
 // The page container: every section wraps its content in .inner.
 .inner {
   max-width: var(--content-max);
   margin: 0 auto;
-  padding-inline: 1.5rem;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.section-band {
+  padding-block: clamp(4rem, 7vw, 6.25rem);
+}
+
+// Shared editorial 2-column split: narrow section rail on the left,
+// content ledger on the right.
+.editorial-split {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.editorial-rail h2 {
+  margin-bottom: 0.875rem;
+}
+
+@media (max-width: 56rem) {
+  .editorial-split {
+    grid-template-columns: 1fr;
+  }
 }
 
 a {
@@ -58,10 +111,15 @@ summary:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -82,8 +140,12 @@ summary:focus-visible {
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-200%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .skip-link:focus {
   transform: none;
+  opacity: 1;
+  pointer-events: auto;
 }

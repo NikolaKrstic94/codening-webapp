@@ -31,6 +31,7 @@ for (const file of files) {
     ['muted/bg', token('text-muted'), token('bg')],
     ['accent/bg', token('accent'), token('bg')],
     ['text/surface', token('text'), token('surface')],
+    ['on-green/green', token('on-brand-green'), token('brand-green')],
   ];
   for (const [name, fg, bg] of pairs) {
     const r = ratio(fg, bg);

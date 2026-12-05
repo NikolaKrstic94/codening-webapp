@@ -8,8 +8,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   background: transparent;
   color: var(--text);
   border: 1px solid var(--border);
@@ -22,7 +22,7 @@
   border-color: var(--accent);
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 52rem) {
   :host {
     display: inline-flex;
   }
