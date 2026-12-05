@@ -20,4 +20,5 @@ export class CtaLink {
   readonly size = input<'compact' | 'normal'>('normal');
   readonly tone = input<'accent' | 'whatsapp'>('accent');
   readonly external = input(false);
+  readonly ariaLabel = input<string | null>(null);
 }

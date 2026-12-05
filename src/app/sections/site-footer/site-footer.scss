@@ -24,6 +24,18 @@
   display: block;
 }
 
+.footer-mark.logo-for-light {
+  display: none;
+}
+
+:host-context([data-theme='daylight-cyan']) .footer-mark.logo-for-dark {
+  display: none;
+}
+
+:host-context([data-theme='daylight-cyan']) .footer-mark.logo-for-light {
+  display: block;
+}
+
 .colophon {
   color: var(--text-muted);
   margin: 0;

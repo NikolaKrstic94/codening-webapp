@@ -1,7 +1,8 @@
 <button
+  #trigger
   type="button"
   class="menu-button"
-  aria-label="Menu"
+  [attr.aria-label]="open() ? 'Close menu' : 'Open menu'"
   [attr.aria-expanded]="open()"
   aria-controls="site-nav"
   (click)="toggle()"

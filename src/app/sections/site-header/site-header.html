@@ -1,22 +1,20 @@
 <header class="inner">
-  <a class="brand" href="#top" aria-label="Codening">
-    @if (themeService.isDark()) {
-      <img
-        ngSrc="assets/codening-full-logo-light.png"
-        width="1093"
-        height="232"
-        alt="Codening"
-        priority
-      />
-    } @else {
-      <img
-        ngSrc="assets/codening-full-logo-dark.png"
-        width="1093"
-        height="232"
-        alt="Codening"
-        priority
-      />
-    }
+  <a class="brand" href="#top" aria-label="Codening — back to top">
+    <img
+      class="logo-for-dark"
+      ngSrc="assets/codening-full-logo-light.png"
+      width="360"
+      height="76"
+      alt=""
+      priority
+    />
+    <img
+      class="logo-for-light"
+      ngSrc="assets/codening-full-logo-dark.png"
+      width="360"
+      height="76"
+      alt=""
+    />
   </a>
   <nav
     id="site-nav"

@@ -40,15 +40,24 @@ describe('ThemeService', () => {
     expect(document.documentElement.dataset['theme']).toBe('daylight-cyan');
   });
 
-  it('setTheme updates signal, attribute and storage', () => {
-    const service = freshService();
+  it('setTheme updates signal, attribute, theme-color meta, and storage', () => {
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = '#060b14';
+    document.head.appendChild(meta);
+    try {
+      const service = freshService();
 
-    service.setTheme('daylight-cyan');
+      service.setTheme('daylight-cyan');
 
-    expect(service.theme()).toBe('daylight-cyan');
-    expect(service.isDark()).toBe(false);
-    expect(document.documentElement.dataset['theme']).toBe('daylight-cyan');
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('daylight-cyan');
+      expect(service.theme()).toBe('daylight-cyan');
+      expect(service.isDark()).toBe(false);
+      expect(document.documentElement.dataset['theme']).toBe('daylight-cyan');
+      expect(meta.getAttribute('content')).toBe('#f1f5f9');
+      expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('daylight-cyan');
+    } finally {
+      meta.remove();
+    }
   });
 
   it('toggle flips between the dark and the light theme', () => {

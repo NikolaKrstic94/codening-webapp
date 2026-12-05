@@ -16,7 +16,7 @@ describe('About', () => {
     expect(compiled.querySelector('h2')?.textContent).toContain('Nikola');
     expect(compiled.querySelector('.portrait-fallback')).not.toBeNull();
     expect(compiled.querySelector('img.portrait-img')?.getAttribute('src')).toBe(
-      'assets/nikola-portrait.png',
+      'assets/nikola-portrait.webp',
     );
   });
 

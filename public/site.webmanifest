@@ -1,0 +1,21 @@
+{
+  "name": "Codening",
+  "short_name": "Codening",
+  "description": "Websites, landing pages, and web applications built start to finish by one experienced developer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060b14",
+  "theme_color": "#060b14",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

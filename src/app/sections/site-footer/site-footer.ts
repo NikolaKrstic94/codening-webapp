@@ -1,6 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
-import { ThemeService } from '../../theme/theme.service';
 
 @Component({
   selector: 'app-site-footer',
@@ -8,6 +7,4 @@ import { ThemeService } from '../../theme/theme.service';
   templateUrl: './site-footer.html',
   styleUrl: './site-footer.scss',
 })
-export class SiteFooter {
-  protected readonly themeService = inject(ThemeService);
-}
+export class SiteFooter {}
