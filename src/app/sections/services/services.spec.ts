@@ -14,7 +14,7 @@ describe('Services', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelector('section#services')).not.toBeNull();
-    expect(compiled.querySelector('.kicker')?.textContent?.trim()).toBe('01 / What I build');
+    expect(compiled.querySelector('.kicker')?.textContent?.trim()).toBe('02 / What I build');
     const titles = [...compiled.querySelectorAll('.service-row h3')].map((h) =>
       h.textContent?.trim(),
     );

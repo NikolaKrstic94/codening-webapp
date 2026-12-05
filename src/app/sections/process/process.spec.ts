@@ -14,7 +14,7 @@ describe('Process', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelector('section#process')).not.toBeNull();
-    expect(compiled.querySelector('.kicker')?.textContent?.trim()).toBe('02 / How it works');
+    expect(compiled.querySelector('.kicker')?.textContent?.trim()).toBe('03 / How it works');
     expect(compiled.querySelectorAll('.step').length).toBe(4);
   });
 });

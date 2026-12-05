@@ -24,11 +24,10 @@
     [attr.data-open]="navOpen()"
     [attr.data-animated]="drawerAnimated()"
   >
+    <a href="#about" (click)="closeNav()">About</a>
     <a href="#services" (click)="closeNav()">Services</a>
     <a href="#process" (click)="closeNav()">Process</a>
-    <a href="#about" (click)="closeNav()">About</a>
     <a href="#faq" (click)="closeNav()">FAQ</a>
-    <a href="#contact" (click)="closeNav()">Contact</a>
     <app-cta-link size="compact" href="#contact" (click)="closeNav()">Get in touch</app-cta-link>
   </nav>
   <button

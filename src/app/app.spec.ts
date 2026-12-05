@@ -17,9 +17,9 @@ describe('App', () => {
     const regions = [
       'app-site-header',
       'app-hero',
+      'app-about',
       'app-services',
       'app-process',
-      'app-about',
       'app-faq',
       'app-contact',
       'app-site-footer',

@@ -12,7 +12,7 @@ describe('About', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('.kicker')?.textContent?.trim()).toBe('03 / About');
+    expect(compiled.querySelector('.kicker')?.textContent?.trim()).toBe('01 / About');
     expect(compiled.querySelector('h2')?.textContent).toContain('Nikola');
     expect(compiled.querySelector('.portrait-fallback')).not.toBeNull();
     expect(compiled.querySelector('img.portrait-img')?.getAttribute('src')).toBe(
