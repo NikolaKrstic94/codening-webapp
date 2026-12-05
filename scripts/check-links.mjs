@@ -2,7 +2,7 @@
 // Run `ng build` first, then: node scripts/check-links.mjs
 // (or npm run check:links). Fails if any channel link is missing,
 // duplicated beyond intent, or the visible fallbacks disappear.
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 
 const html = readFileSync('dist/codening/browser/index.html', 'utf8');
 
@@ -16,6 +16,16 @@ const expectations = [
   ['LinkedIn link', /href="https:\/\/www\.linkedin\.com\/in\/nikolakrstic94"/g, 1],
   ['visible WhatsApp number', /\+971 58 538 8694</g, 1],
   ['visible email fallback', />codening\.life@gmail\.com</g, 1],
+  [
+    'Open Graph image meta',
+    /property="og:image"\s+content="https:\/\/codening\.com\/assets\/og-image\.png"/g,
+    1,
+  ],
+  [
+    'Twitter image meta',
+    /name="twitter:image"\s+content="https:\/\/codening\.com\/assets\/og-image\.png"/g,
+    1,
+  ],
 ];
 
 let failed = 0;
@@ -25,6 +35,12 @@ for (const [name, pattern, count] of expectations) {
   if (!ok) failed++;
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}: ${found}/${count}`);
 }
+
+const ogBytes = statSync('dist/codening/browser/assets/og-image.png').size;
+const ogOk = ogBytes > 0 && ogBytes <= 300 * 1024;
+if (!ogOk) failed++;
+console.log(`${ogOk ? 'PASS' : 'FAIL'}  og-image.png size: ${(ogBytes / 1024).toFixed(1)} KB (max 300 KB)`);
+
 if (failed) {
   console.error(`${failed} link expectation(s) failed`);
   process.exit(1);
