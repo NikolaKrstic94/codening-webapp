@@ -1,13 +1,57 @@
-<section id="about" class="inner">
-  <p class="kicker">01 / About</p>
-  <h2>About</h2>
-  <p>
-    Behind Codening: one senior developer who handles the whole job — requirements, architecture,
-    interface, deployment and long-term maintenance. Small enough that you always talk to the person
-    writing your code; disciplined enough that every project ships to a modern engineering standard:
-    TypeScript, Angular, tested and typed.
-  </p>
-  <p class="facts">
-    Currently taking on new projects. Based in Dubai · GST. Web applications of all kinds.
-  </p>
+<section id="about" class="inner section-band">
+  <div class="editorial-split">
+    <figure class="portrait-card">
+      <div class="portrait-frame">
+        <div class="portrait-fallback" aria-hidden="true">
+          <span class="monogram">N.K</span>
+          <span class="fallback-meta">Dubai · GST</span>
+        </div>
+        @if (portraitSrc && !photoFailed()) {
+          <img
+            class="portrait-img"
+            [src]="portraitSrc"
+            alt="Nikola Krstić"
+            width="960"
+            height="1440"
+            loading="lazy"
+            (error)="onPhotoError()"
+          />
+        }
+      </div>
+      <figcaption class="portrait-caption">
+        <strong>Nikola Krstić</strong>
+        <span>Web developer · Dubai</span>
+      </figcaption>
+    </figure>
+
+    <div class="bio">
+      <p class="kicker">03 / About</p>
+      <h2>Hi, I'm Nikola.</h2>
+      <p class="bio-lead">
+        I've been building web software at companies for the last six years, and I still work as a
+        full-time developer today. Building for the web isn't just my day job; it's something I
+        genuinely enjoy doing.
+      </p>
+      <p class="bio-body">
+        I started Codening to share that craft with individuals outside of work who need a website,
+        a landing page, or a custom app of their own. Because I only take on a few projects at a
+        time and handle everything myself, your project gets real care and attention without agency
+        overhead.
+      </p>
+      <dl class="facts" aria-label="Background summary">
+        <div>
+          <dt>Experience</dt>
+          <dd>6+ years, currently working full time as a developer</dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>Dubai, working with clients worldwide</dd>
+        </div>
+        <div>
+          <dt>Availability</dt>
+          <dd>Taking on select side projects</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
 </section>

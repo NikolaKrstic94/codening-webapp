@@ -1,7 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { Hero } from './hero';
-import { ThemeService } from '../../theme/theme.service';
-import { INQUIRY_MAILTO } from '../../shared/site-links';
 
 describe('Hero', () => {
   beforeEach(async () => {
@@ -12,37 +10,21 @@ describe('Hero', () => {
     }).compileComponents();
   });
 
-  it('sends the call to action to the inquiry address with the subject line', () => {
+  it('presents the headline and routes primary actions to contact and services', () => {
     const fixture = TestBed.createComponent(Hero);
     fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
 
-    const heroLink = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
-    expect(heroLink.getAttribute('href')).toBe(INQUIRY_MAILTO);
+    expect(compiled.querySelector('h1')?.textContent).toContain('Websites, landing pages');
+    const hrefs = [...compiled.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['#contact', '#services']);
   });
 
-  it('lets a click on the CTA reach the browser instead of being intercepted', () => {
+  it('displays the three credibility entries in the hero ledger', () => {
     const fixture = TestBed.createComponent(Hero);
     fixture.detectChanges();
+    const items = fixture.nativeElement.querySelectorAll('.ledger dt');
 
-    const anchor = fixture.nativeElement.querySelector('a[href^="mailto"]') as HTMLAnchorElement;
-    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
-    anchor.dispatchEvent(event);
-
-    expect(event.defaultPrevented).toBe(false);
-    expect(anchor.getAttribute('href')).toBe(INQUIRY_MAILTO);
-  });
-
-  it('carries the full logo, switching cut with the theme', () => {
-    const fixture = TestBed.createComponent(Hero);
-    fixture.detectChanges();
-
-    const img: HTMLImageElement = fixture.nativeElement.querySelector('img')!;
-    expect(img.getAttribute('ngSrc')).toContain('codening-full-logo-light.png');
-    expect(img.getAttribute('alt')).toBe('Codening');
-
-    TestBed.inject(ThemeService).setTheme('daylight-cyan');
-    fixture.detectChanges();
-    const switched: HTMLImageElement = fixture.nativeElement.querySelector('img')!;
-    expect(switched.getAttribute('ngSrc')).toContain('codening-full-logo-dark.png');
+    expect(items.length).toBe(3);
   });
 });

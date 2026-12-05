@@ -129,12 +129,11 @@ describe('ThemeService', () => {
     expect(html).toContain(`<html lang="en" data-theme="${DEFAULT_THEME}">`);
   });
 
-  it('keeps the hero glow inside the viewport at every width', () => {
+  it('keeps the hero clipped inside the viewport at every width', () => {
     const hero = readFileSync('src/app/sections/hero/hero.scss', 'utf8');
-    // The glow is centered, so any width above 100vw overhangs the viewport
-    // and makes the whole page pan horizontally on phones and tablets.
-    expect(hero).toMatch(/width: min\([^)]*100vw[^)]*\)/);
-    expect(hero).not.toMatch(/120vw/);
+    // The hero must clip horizontally and never use overhanging viewport widths.
+    expect(hero).toMatch(/overflow-x: clip;/);
+    expect(hero).not.toMatch(/100vw|120vw/);
   });
 
   it('disables every transition for reduced-motion users', () => {
