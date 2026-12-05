@@ -1,0 +1,48 @@
+:host {
+  display: inline-block;
+}
+
+a {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+:host.solid a {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+// Solid buttons keep their ink on hover; the global a rule in styles.scss
+// would otherwise recolor them.
+:host.solid a:hover {
+  color: var(--on-accent);
+}
+
+:host.outline a {
+  background: transparent;
+  color: var(--accent);
+}
+
+:host.outline a:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:host.compact a {
+  padding: 0.5rem 1rem;
+}
+
+:host.solid a::after {
+  content: '\2192';
+  display: inline-block;
+  margin-left: 0.5rem;
+  transition: transform 0.2s ease;
+}
+
+:host.solid a:hover::after {
+  transform: translateX(2px);
+}

@@ -1,0 +1,29 @@
+// The button only exists on narrow screens; wider screens keep the full nav
+// row, so the component stays out of the layout above the breakpoint.
+:host {
+  display: none;
+}
+
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.menu-button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 40rem) {
+  :host {
+    display: inline-flex;
+  }
+}

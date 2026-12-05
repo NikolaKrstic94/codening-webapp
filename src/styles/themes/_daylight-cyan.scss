@@ -1,0 +1,22 @@
+// Daylight Cyan — the light counterpart of Midnight Cyan: paper-white ground,
+// deep-navy text and the brand cyan darkened to stay legible on light.
+// Contrast pairs (WCAG AA >= 4.5:1): --text #101F30 on --bg #F1F5F9 (~14.9:1),
+// --text-muted #46586B on --bg (~6.6:1), --accent #0C6E8F on --bg (~5.3:1),
+// --on-accent #FFFFFF on --accent (~5.8:1).
+[data-theme='daylight-cyan'] {
+  color-scheme: light;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #101f30;
+  --text-muted: #46586b;
+  --accent: #0c6e8f;
+  --on-accent: #ffffff;
+  --border: #c3cfd9;
+  --shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  --scrim: rgb(16 31 48 / 0.45);
+  --radius: 0.5rem;
+  --content-max: 72rem;
+  --font-display: system-ui, 'Segoe UI', sans-serif;
+  --font-body: system-ui, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Menlo, Consolas, monospace;
+}

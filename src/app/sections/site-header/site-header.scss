@@ -1,0 +1,140 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 60;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-backdrop {
+  display: none;
+}
+
+.inner {
+  padding-block: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand img {
+  height: 2.5rem;
+  width: auto;
+  display: block;
+}
+
+nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+nav a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.2s ease;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background-size: 100% 1px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 40rem) {
+  // The nav is out of flow below the breakpoint, so the toggle takes over the
+  // auto margin and sits immediately left of the hamburger.
+  .theme-toggle {
+    margin-left: auto;
+  }
+
+  // Below the breakpoint the nav becomes a slide-in drawer over a scrim:
+  // half the screen, the rest dimmed behind it. The global reduced-motion
+  // guard in styles.scss kills the slide for visitors who ask for it.
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .nav-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  // The header forms its own stacking context, so the scrim and drawer would
+  // paint over the static controls; lift the two controls above both.
+  .theme-toggle,
+  app-menu-button {
+    position: relative;
+    z-index: 60;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    width: max(50vw, 14rem);
+    margin: 0;
+    padding: 6rem 1.25rem 1.5rem;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition:
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+
+  nav[data-open='true'] {
+    transform: translateX(0);
+    visibility: visible;
+    transition:
+      transform 0.25s ease,
+      visibility 0s;
+  }
+}

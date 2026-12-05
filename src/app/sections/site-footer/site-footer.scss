@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  border-top: 1px solid var(--border);
+}
+
+.inner {
+  padding-block: 2rem;
+}
+
+p {
+  color: var(--text-muted);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
