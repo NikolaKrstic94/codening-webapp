@@ -18,8 +18,8 @@ describe('SiteHeader', () => {
 
     const darkImg: HTMLImageElement = fixture.nativeElement.querySelector('img.logo-for-dark');
     const lightImg: HTMLImageElement = fixture.nativeElement.querySelector('img.logo-for-light');
-    expect(darkImg.getAttribute('src')).toContain('codening-full-logo-light.png');
-    expect(lightImg.getAttribute('src')).toContain('codening-full-logo-dark.png');
+    expect(darkImg.getAttribute('src')).toContain('codening-full-logo-light.webp');
+    expect(lightImg.getAttribute('src')).toContain('codening-full-logo-dark.webp');
     expect(darkImg.getAttribute('width')).toBe('360');
     expect(darkImg.getAttribute('height')).toBe('76');
     expect(darkImg.getAttribute('alt')).toBe('');
