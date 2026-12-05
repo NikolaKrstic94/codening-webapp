@@ -34,7 +34,7 @@ export class Faq {
     {
       question: 'What if I need changes after launch?',
       answer:
-        "I'm still around after the site goes live. Whether you want small updates later or new features down the road, just send me a message.",
+        "For the first two weeks after launch, I'm around to make sure everything runs smoothly. If a bug ever turns up in something I built, fixing it is always on me, no matter how much time has passed. If you want new features, layout changes, or extra pages later on, just message me and we'll agree on a fair price.",
     },
   ];
 
